@@ -1,6 +1,5 @@
 # AirTrack
-
-![AirTrack Logo]("gh_assets/ATC.png")
+<img src="gh_assets/ATC.png" alt="AirTrack Logo" width="300">
 
 **`Be bold. Fly high.`**
 
