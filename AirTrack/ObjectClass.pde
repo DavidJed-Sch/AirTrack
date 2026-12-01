@@ -1,3 +1,5 @@
+
+
 // everything rendered will reference this code here.
 /*
 Class: Object   //all drawn objects will be an extension of this
@@ -18,44 +20,53 @@ Methods
 int IDCount = 0; // global increase counter
 int incremementID() { // maybe just do it manugally but idk if we want more stuff to happen :melt:
     IDCount +=1;
-    return IDCount
+    return IDCount;
 }
 
-class ObjectClass () {
-    record drawPos(String drawType, PVector pos) {} // boilerplate class for just to draw
+class DrawPos {
+    String drawType;
+    PVector pos;
+
+    DrawPos(String drawType, PVector pos) {
+        this.drawType = drawType;
+        this.pos = pos;
+    }
+}
+
+class ObjectClass {
 
     PVector Position;
-    ArrayList<drawPos> coordinates = new ArrayList<>(); // point coordinates
+    drawPos[] coordinates = new ArrayList<>(); // point coordinates
     //ArrayList<drawPos> coordinates; // in case the above doesnt work?
     String ImageDir = null; // not existant for now
     PVector Scale;
     int ID;
-    String ObjectName;
+    String objectName;
 
     
     // void ObjectClass() { // test one ?
     //    return;
     //}
-    ObjectClass(float centerX, float centerY, String name, ArrayList<drawPos> coordinates) { // real constructor
+    ObjectClass(float centerX, float centerY, String objectName, drawPos[] coordinates) { // real constructor
         this.coordinates = coordinates; // test
         this.Position = new PVector(centerX, centerY);
         this.ID = incremementID();
-        this.ObjectName = name;
+        this.objectName = objectName;
 
     }
 
 
     void draw() { // any screen related functions
         // TODO: Center around the center point!!!
-        //          ALSO SCALING
+        //          ALSO SCALING eventually ?
 
         beginShape();
-        for (drawPos coordinates : ObjectDrawCoordinates) {
-            if (coordinates.drawType.equals("curve")) {
-                curveVertex(coordinates.pos.x, coordinates.pos.y);
+        for (drawPos shapeInfoPoint : coordinates) {
+            if (shapeInfoPoint.drawType.equals("curve")) {
+                curveVertex(shapeInfoPoint.pos.x, shapeInfoPoint.pos.y);
 
-            } else if (coordinates.drawType.equals("point")) {
-                Vertex(coordinates.pos.x, coordinates.pos.y);
+            } else if (shapeInfoPoint.drawType.equals("point")) {
+                Vertex(shapeInfoPoint.pos().x + Position.x, shapeInfoPoint.pos().y + Position.y);
             } // im not doing bezier because we dont really need it right now | maybe in future update?
 
         }
@@ -65,7 +76,13 @@ class ObjectClass () {
 
 
     void update() { // yadda yiddy yadoo heartbeats
-        this.draw() // for now
 
+    }
+
+    void debug() { // debugging for myself during testing and maybe later who knows :eyes:
+        println("Object ID: " + ID);
+        println("Object Name: " + ObjectName);
+        println("Position: " + Position);
+        println("Coordinates: " + coordinates.size());
     }
 }
