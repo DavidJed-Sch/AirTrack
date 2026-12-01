@@ -10,6 +10,8 @@ float[] rainSize = new float [100];
 float[] rainSpeed = new float [100];
 ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object information here..
 
+ObjectClass test;
+int x_t = 0;
 
 void setup() {
     size(1000, 600); //temp size
@@ -18,6 +20,12 @@ void setup() {
     
     weather.snowvals();
     weather.rainvals();
+    test = new ObjectClass(100, 100, "Test", new DrawPos[] { // float centerX, float centerY, String objectName, DrawPos[] coordinates
+        new DrawPos("point", new PVector(0, 0)),
+        new DrawPos("point", new PVector(50, 0)),
+        new DrawPos("point", new PVector(0, 50))
+    });
+    test.debug();
 }
 
 void draw() {
@@ -27,5 +35,8 @@ void draw() {
     weather.rain();
     weather.storm();
 
-    test = new ObjectClass(50, 50, "Test", coordinates) // float centerX, float centerY, String name, ArrayList<drawPos> coordinates
+    x_t++;
+    test.Position = new PVector(x_t, 100);
+    test.rotation = x_t;
+    test.draw();
 }

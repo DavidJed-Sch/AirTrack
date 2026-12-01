@@ -101,7 +101,7 @@ class ObjectClass {
     PVector Scale; // Scaling in full release when I get to it; better to have than not :yum:
     int ID;
     String objectName;
-
+    boolean visible; // seems important to add as well
     
     // void ObjectClass() { // test one ?
     //    return;
@@ -112,11 +112,12 @@ class ObjectClass {
         this.Position = new PVector(centerX, centerY);
         this.ID = incremementID();
         this.objectName = objectName;
+        this.visible = true;
     }
 
     // adds a simple custom shape inside the object
     ObjectClass(float centerX, float centerY, String objectName, DrawPos[] coordinates) {
-        this(centerX, centerY, objectName); // runs the constructor above first (sets position, ID, name)
+        this(centerX, centerY, objectName); // handy trick
         addShape(coordinates, color(255));
     }
 
@@ -145,8 +146,8 @@ class ObjectClass {
 
     void debug() { // debugging for myself during testing and maybe later who knows :eyes:
         println("Object ID: " + ID);
-        println("Object Name: " + ObjectName);
+        //println("Object Name: " + ObjectName);
         println("Position: " + Position);
-        println("Coordinates: " + coordinates.size());
+        println("Coordinates: " + parts.size());
     }
 }
