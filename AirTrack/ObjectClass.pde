@@ -1,22 +1,40 @@
 
-
 // everything rendered will reference this code here.
 /*
 Class: Object   //all drawn objects will be an extension of this
 
 Fields 
     PVector Position 
-    PVector Shape[] // this will be a custom shape object with points
+    ShapePart[] parts // each part is a shape (list of points) with its own colors
     Image  //could be a custom loaded image of objects instead
     PVector Scale   // x,y size constraints for the image
     Int ID     //Custom ID that's unique to the object
+    float rotation // radians, 0 = pointing right (+x)
 
 Methods
 
     Void draw()
     Void debug()    //general debugging information
     Void update()  // called on heartbeat(?)
+
+    Shape helpers (RELATIVE TO CENTER)
+    addShape(points, fill)        // custom list of DrawPos
+    addRect(cx, cy, w, h, fill)   // rectangle centered on (cx, cy) | Good for debugging!
+    addPolygon(fill, x1,y1, x2,y2, ...)  // quick polygon from number pairs | makes my life easier when converting a LOT of stuff
+
+
+Class ShapePart
+Fields:
+    DrawPos[] points
+    color fillColor
+    color strokeColor
+    float strokeW // width
+    boolean hasStroke
+Methods:
+    void Outline() // create outline around shape
+    void draw() // drawing logic of SHAPES here; draw in function calls these
 */
+
 int IDCount = 0; // global increase counter
 int incremementID() { // maybe just do it manugally but idk if we want more stuff to happen :melt:
     IDCount +=1;
@@ -33,13 +51,54 @@ class DrawPos {
     }
 }
 
+// Shapes inside Object class
+class ShapePart {
+    DrawPos[] points;
+    color fillColor;
+    color strokeColor = color(0);
+    float strokeW = 1;
+    boolean hasStroke = false; // no outline by default
+
+    ShapePart(DrawPos[] points, color fillColor) {
+        this.points = points;
+        this.fillColor = fillColor;
+    }
+
+    // highlighting if selected (future)
+    void outline(color c, float weight) {
+        hasStroke = true;
+        strokeColor = c;
+        strokeW = weight;
+    }
+
+    void draw() {
+        fill(fillColor);
+        if (hasStroke) {
+            stroke(strokeColor);
+            strokeWeight(strokeW);
+        } else {
+            noStroke();
+        }
+
+        beginShape();
+        for (DrawPos p : points) {
+            if (p.drawType.equals("curve")) {
+                curveVertex(p.pos.x, p.pos.y);
+            } else if (p.drawType.equals("point")) {
+                vertex(p.pos.x, p.pos.y);
+            } // im not doing bezier because we dont really need it right now | maybe in future update?
+        }
+        endShape(CLOSE);
+    }
+}
+
 class ObjectClass {
 
     PVector Position;
-    drawPos[] coordinates = new ArrayList<>(); // point coordinates
-    //ArrayList<drawPos> coordinates; // in case the above doesnt work?
+    float rotation = 0; // radians | for rotation matrix
+    ArrayList<ShapePart> parts = new ArrayList<ShapePart>(); // drawn in the order they're added
     String ImageDir = null; // not existant for now
-    PVector Scale;
+    PVector Scale; // Scaling in full release when I get to it; better to have than not :yum:
     int ID;
     String objectName;
 
@@ -47,33 +106,38 @@ class ObjectClass {
     // void ObjectClass() { // test one ?
     //    return;
     //}
-    ObjectClass(float centerX, float centerY, String objectName, drawPos[] coordinates) { // real constructor
-        this.coordinates = coordinates; // test
+
+    // default constructor | empty object stuff for testing
+    ObjectClass(float centerX, float centerY, String objectName) {
         this.Position = new PVector(centerX, centerY);
         this.ID = incremementID();
         this.objectName = objectName;
+    }
 
+    // adds a simple custom shape inside the object
+    ObjectClass(float centerX, float centerY, String objectName, DrawPos[] coordinates) {
+        this(centerX, centerY, objectName); // runs the constructor above first (sets position, ID, name)
+        addShape(coordinates, color(255));
+    }
+
+    // adding the ShapeParts;
+    ShapePart addShape(DrawPos[] points, color fillColor) {
+        ShapePart part = new ShapePart(points, fillColor);
+        parts.add(part);
+        return part;
     }
 
 
     void draw() { // any screen related functions
-        // TODO: Center around the center point!!!
-        //          ALSO SCALING eventually ?
-
-        beginShape();
-        for (drawPos shapeInfoPoint : coordinates) {
-            if (shapeInfoPoint.drawType.equals("curve")) {
-                curveVertex(shapeInfoPoint.pos.x, shapeInfoPoint.pos.y);
-
-            } else if (shapeInfoPoint.drawType.equals("point")) {
-                Vertex(shapeInfoPoint.pos().x + Position.x, shapeInfoPoint.pos().y + Position.y);
-            } // im not doing bezier because we dont really need it right now | maybe in future update?
-
+        // TODO: SCALING eventually ?
+        pushMatrix();
+        translate(Position.x, Position.y); // centerize!! (0,0) is now the object's position
+        rotate(rotation); // spin everything after this around that point | I love the matrix operations!!
+        for (ShapePart part : parts) {
+            part.draw();
         }
-        endShape(CLOSE);
-
+        popMatrix();
     }
-
 
     void update() { // yadda yiddy yadoo heartbeats
 
