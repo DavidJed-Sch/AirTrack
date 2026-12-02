@@ -1,0 +1,26 @@
+class Runway extends ObjectClass {        
+
+  //FIELDS 
+  float runwayWidth;
+  float runwayLength;
+  
+  //CONSTRUCTOR
+  Runway (float centerX, float centerY, float rLength, float rotation, String name) {
+    
+    super(centerX, centerY, name);
+    this.runwayLength = rLength;
+    this.runwayWidth = 100;      //set for right now, but can be made user-adjustable
+    this.rotation = rotation;
+    
+    addRect (0, 0, this.runwayWidth, this.runwayLength, color(100));
+    addPolygon (color(255),  0,-22.5,  -15,-7.5,  -7.5,-7.5,  -7.5,22.5,  7.5,22.5,  7.5,-7.5,   15,-7.5); //arrow
+    //lane markers
+    addRect (0, -this.runwayLength/2.75, 10, this.runwayLength/10, color(255));  
+    addRect (0, -this.runwayLength/6, 10, this.runwayLength/10, color(255));  
+    addRect (0, this.runwayLength/6, 10, this.runwayLength/10, color(255));
+    addRect (0, this.runwayLength/2.75, 10, this.runwayLength/10, color(255));
+  }
+
+  //METHODS <-- not sure we need any
+
+}//end of class

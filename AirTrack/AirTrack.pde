@@ -11,6 +11,7 @@ float[] rainSpeed = new float [100];
 ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object information here..
 
 ObjectClass test;
+Runway testRunway;
 int x_t = 0;
 
 
@@ -35,7 +36,11 @@ void setup() {
     Objects.add(
         new Plane(100, 150, 20, 1.5, color(230), "Test Plane2") // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
     );
+    
+    testRunway = new Runway (300, 300, 300, PI,  "runwayTEst");  //float centerX, float centerY, float length, float rotation(radians), String name
+    
     test.debug();
+    
 }
 
 void draw() {
@@ -53,4 +58,17 @@ void draw() {
     test.Position = new PVector(x_t, 100);
     test.rotation = (float) x_t/100;
     test.draw();
+    
+    testRunway.draw();
+    
 }
+
+
+ 
+void mousePressed() {    // here temporarily just testing things...
+     //click to move the runway to your mouse
+     float setPosX = mouseX;
+     float setPosY = mouseY;
+     testRunway.Position.x = setPosX;
+     testRunway.Position.y = setPosY;
+    }
