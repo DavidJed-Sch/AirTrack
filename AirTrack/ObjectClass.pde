@@ -41,6 +41,13 @@ int incremementID() { // maybe just do it manugally but idk if we want more stuf
     return IDCount;
 }
 
+class Renderer { // this just encapsulates all rendering-based functions for like getting objects by id or string.
+
+
+
+}
+
+
 class DrawPos {
     String drawType;
     PVector pos;
@@ -128,6 +135,22 @@ class ObjectClass {
         return part;
     }
 
+    ShapePart addRect(float cx, float cy, float w, float h, color fillColor) {
+        return addPolygon(fillColor,
+            cx - w/2, cy - h/2,
+            cx + w/2, cy - h/2,
+            cx + w/2, cy + h/2,
+            cx - w/2, cy + h/2);
+    }
+
+    // https://stackoverflow.com/questions/6062618/java-unpacking-argument-lists | quite useful!
+    ShapePart addPolygon(color fillColor, float... xy) {
+        DrawPos[] points = new DrawPos[xy.length / 2];
+        for (int i = 0; i < points.length; i++) {
+            points[i] = new DrawPos("point", new PVector(xy[i*2], xy[i*2 + 1]));
+        }
+        return addShape(points, fillColor);
+    }
 
     void draw() { // any screen related functions
         // TODO: SCALING eventually ?
@@ -146,7 +169,7 @@ class ObjectClass {
 
     void debug() { // debugging for myself during testing and maybe later who knows :eyes:
         println("Object ID: " + ID);
-        //println("Object Name: " + ObjectName);
+        println("Object Name: " + objectName);
         println("Position: " + Position);
         println("Coordinates: " + parts.size());
     }
