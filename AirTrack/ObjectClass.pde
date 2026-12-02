@@ -42,8 +42,9 @@ int incremementID() { // maybe just do it manugally but idk if we want more stuf
 }
 
 class Renderer { // this just encapsulates all rendering-based functions for like getting objects by id or string.
-
-
+    float scale = 1.0;
+    float globalX = 0;
+    float globalY = 0; 
 
 }
 
@@ -155,8 +156,9 @@ class ObjectClass {
     void draw() { // any screen related functions
         // TODO: SCALING eventually ?
         pushMatrix();
-        translate(Position.x, Position.y); // centerize!! (0,0) is now the object's position
+        translate(Position.x * simulation.scale, Position.y * simulation.scale); // centerize!! (0,0) is now the object's position
         rotate(rotation); // spin everything after this around that point | I love the matrix operations!!
+        scale(simulation.scale);
         for (ShapePart part : parts) {
             part.draw();
         }

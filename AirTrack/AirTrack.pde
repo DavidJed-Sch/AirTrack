@@ -9,6 +9,8 @@ PVector[] rainPos = new PVector [100];
 float[] rainSize = new float [100]; 
 float[] rainSpeed = new float [100];
 ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object information here..
+Renderer simulation = new Renderer(); // global rendering parameters
+
 
 ObjectClass test;
 Runway testRunway;
@@ -74,4 +76,5 @@ void mousePressed() {    // here temporarily just testing things...
      float setPosY = mouseY;
      testRunway.Position.x = setPosX;
      testRunway.Position.y = setPosY;
+     simulation.scale*=0.97; // scaling works; however movement based tasks will have to be accounted for as well.
     }
