@@ -12,6 +12,7 @@ ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object inf
 
 ObjectClass test;
 Runway testRunway;
+Airport testairport;
 int x_t = 0;
 
 
@@ -38,7 +39,8 @@ void setup() {
     );
     
     testRunway = new Runway (300, 300, 300, PI,  "runwayTEst");  //float centerX, float centerY, float length, float rotation(radians), String name
-    
+    testairport = new Airport ("test"); // only takes a name
+        
     test.debug();
     
 }
@@ -60,6 +62,7 @@ void draw() {
     test.draw();
     
     testRunway.draw();
+    testairport.draw();
     
 }
 

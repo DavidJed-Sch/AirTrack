@@ -3,6 +3,7 @@ class Runway extends ObjectClass {
   //FIELDS 
   float runwayWidth;
   float runwayLength;
+  PVector startPoint, endPoint; 
   
   //CONSTRUCTOR
   Runway (float centerX, float centerY, float rLength, float rotation, String name) {
@@ -11,7 +12,9 @@ class Runway extends ObjectClass {
     this.runwayLength = rLength;
     this.runwayWidth = 100;      //set for right now, but can be made user-adjustable
     this.rotation = rotation;
-    
+    this.startPoint = new PVector (centerX, centerY + this.runwayLength/2);
+    this.endPoint = new PVector (centerX, centerY - this.runwayLength/2);
+
     addRect (0, 0, this.runwayWidth, this.runwayLength, color(100));
     addPolygon (color(255),  0,-22.5,  -15,-7.5,  -7.5,-7.5,  -7.5,22.5,  7.5,22.5,  7.5,-7.5,   15,-7.5); //arrow
     //lane markers
