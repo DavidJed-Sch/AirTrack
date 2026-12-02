@@ -13,6 +13,8 @@ ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object inf
 ObjectClass test;
 int x_t = 0;
 
+
+
 void setup() {
     size(1000, 600); //temp size
     println("Hello from AirTrack!!");
@@ -25,18 +27,30 @@ void setup() {
         new DrawPos("point", new PVector(50, 0)),
         new DrawPos("point", new PVector(0, 50))
     });
+
+
+    Objects.add(
+        new Plane(100, 150, 0, 1.5, color(230), "Test Plane1") // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
+    );
+    Objects.add(
+        new Plane(100, 150, 20, 1.5, color(230), "Test Plane2") // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
+    );
     test.debug();
 }
 
 void draw() {
     background(0); //temp bg
-    
+
+    for (ObjectClass obj : Objects) {
+        obj.update();
+        obj.draw();
+    }
     weather.snow();
     weather.rain();
     weather.storm();
 
     x_t++;
     test.Position = new PVector(x_t, 100);
-    test.rotation = x_t;
+    test.rotation = (float) x_t/100;
     test.draw();
 }
