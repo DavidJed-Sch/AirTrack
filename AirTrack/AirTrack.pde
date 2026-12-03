@@ -44,7 +44,7 @@ void setup() {
 
     
     testRunway = new Runway (300, 300, 300, PI,  "runwayTEst");  //float centerX, float centerY, float length, float rotation(radians), String name
-
+    testRunway.rotation = 45;
     
 
     Plane plane1 = new Plane(100, 150, 0, 0.5, color(230), "Test Plane1"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
@@ -62,7 +62,6 @@ void setup() {
     
 
     testairport = new Airport ("test"); // only takes a name
-    
     test.debug();
     
 }
