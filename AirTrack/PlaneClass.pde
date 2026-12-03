@@ -4,7 +4,11 @@
 // It should know its location, where to land and whatnot. worst case LERP the positions for now for landing?
 class Plane extends ObjectClass {
     float speed; // pixels per frame
-
+    int passengersonBoard = 0;
+    int maxPassengers = 300;
+    float turnRate = 0;
+    PVector target = null;
+    
     Plane(float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name) {
         super(centerX, centerY, name);
         this.rotation = radians(headingDeg);
@@ -27,9 +31,34 @@ class Plane extends ObjectClass {
         body.outline(color(0), 2); // black outline, 2px thick
     }
 
-    void update() {
+    void update() { 
+      if (target != null) {
+        PVector dir = PVector.sub(target, Position);      //From plane to centre of runway     
+
+        if (dist(Position.x, Position.y, target.x, target.y) <= max(speed, 1)){
+          Position.set(target.x, target.y);
+          speed = 0;
+          target = null;
+          return;
+        }
+        
+        dir.setMag(speed); //set to speed
+        Position.add(dir); //move closer to the runway
+        rotation = dir.heading(); //plane still faces the right way
+        return;
+      }
+      
+
+        rotation += turnRate;
         // move forward along the heading for neow
         Position.x += cos(rotation) * speed;
         Position.y += sin(rotation) * speed;
     }
+   
+    
+    void land(Runway r){
+      target = r.Position;
+    }
+    
+
 }

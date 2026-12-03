@@ -12,6 +12,9 @@ ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object inf
 Renderer simulation = new Renderer(); // global rendering parameters
 
 
+int lastSpawn = 0; 
+float spawnSeconds = 3;
+
 ObjectClass test;
 Runway testRunway;
 Airport testairport;
@@ -32,25 +35,63 @@ void setup() {
         new DrawPos("point", new PVector(0, 50))
     });
 
-
-    Objects.add(
-        new Plane(100, 150, 0, 1.5, color(230), "Test Plane1") // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
-    );
-    Objects.add(
-        new Plane(100, 150, 20, 1.5, color(230), "Test Plane2") // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
-    );
     
     testRunway = new Runway (300, 300, 300, PI,  "runwayTEst");  //float centerX, float centerY, float length, float rotation(radians), String name
+
+    
+
+    Plane plane1 = new Plane(100, 150, 0, 1.5, color(230), "Test Plane1"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
+
+
+    Plane plane2 = new Plane(100, 400, 20, 1.5, color(230), "Test Plane2"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
+    
+    Objects.add(plane1);
+    Objects.add(plane2);
+    
+    plane1.land(testRunway);
+    plane2.land(testRunway);
+    
+    
+    
+
     testairport = new Airport ("test"); // only takes a name
-        
     test.debug();
     
 }
+  void spawnDeparture(){
+    float heading = degrees(testRunway.rotation - HALF_PI) + random(-30, 30);
+    Plane p = new Plane(testRunway.Position.x, testRunway.Position.y, heading, 2, color(230), "Departing");
+    
+    float[] turns = {0, 0, 0.01, -0.01}; //4 possible turn rates, 0 is straight, positive curves clockwise, negative curves counterclockwise
+    p.turnRate = turns[int(random(turns.length))]; //picks on value form the list at random and makes plane turn in that direction
+    Objects.add(p);
+    
+  }
+    
 
 void draw() {
     background(0); //temp bg
-
-
+    
+    testRunway.draw();
+    
+  if(frameCount - lastSpawn >= spawnSeconds * frameRate) {
+    spawnDeparture();
+    lastSpawn = frameCount;
+    }
+    
+    for (int i = Objects.size() -1; i >= 0; i--){
+      ObjectClass obj = Objects.get(i);
+      obj.update();
+  
+      obj.draw();
+      
+      
+      
+      if (obj.Position.x < 0 || obj.Position.x > 1000 || obj.Position.y <0 || obj.Position.y > 600) {
+        Objects.remove(i);
+      }
+    }
+      
     weather.snow();
     weather.rain();
     weather.storm();
