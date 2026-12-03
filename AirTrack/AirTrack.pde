@@ -77,7 +77,7 @@ void setup() {
     
 
 void draw() {
-    background(0); //temp bg
+    background(50, 150, 60); //temp bg
     
     testRunway.draw();
     
