@@ -9,12 +9,15 @@ PVector[] rainPos = new PVector [100];
 float[] rainSize = new float [100]; 
 float[] rainSpeed = new float [100];
 ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object information here..
+Renderer simulation = new Renderer(); // global rendering parameters
+
 
 int lastSpawn = 0; 
 float spawnSeconds = 3;
 
 ObjectClass test;
 Runway testRunway;
+Airport testairport;
 int x_t = 0;
 
 
@@ -34,6 +37,7 @@ void setup() {
 
     
     testRunway = new Runway (300, 300, 300, PI,  "runwayTEst");  //float centerX, float centerY, float length, float rotation(radians), String name
+
     
 
     Plane plane1 = new Plane(100, 150, 0, 1.5, color(230), "Test Plane1"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
@@ -49,6 +53,8 @@ void setup() {
     
     
     
+
+    testairport = new Airport ("test"); // only takes a name
     test.debug();
     
 }
@@ -96,6 +102,7 @@ void draw() {
     test.draw();
     
     testRunway.draw();
+    testairport.draw();
     
 }
 
@@ -107,4 +114,5 @@ void mousePressed() {    // here temporarily just testing things...
      float setPosY = mouseY;
      testRunway.Position.x = setPosX;
      testRunway.Position.y = setPosY;
+     simulation.scale*=0.97; // scaling works; however movement based tasks will have to be accounted for as well.
     }
