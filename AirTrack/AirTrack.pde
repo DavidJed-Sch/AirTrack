@@ -1,5 +1,7 @@
 // This is the main Processing file.
 
+import g4p_controls.*;
+
 //GLOBAL VARIABLES
 Weather weather = new Weather("clear");
 PVector[] snowPos = new PVector [200];
@@ -10,6 +12,9 @@ float[] rainSize = new float [100];
 float[] rainSpeed = new float [100];
 ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object information here..
 Renderer simulation = new Renderer(); // global rendering parameters
+
+boolean paused = false;
+int screen = 0;
 
 
 int lastSpawn = 0; 
@@ -24,6 +29,7 @@ int x_t = 0;
 
 void setup() {
     size(1000, 600); //temp size
+    createGUI();
     println("Hello from AirTrack!!");
 
     
