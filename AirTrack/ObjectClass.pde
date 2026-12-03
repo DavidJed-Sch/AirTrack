@@ -65,6 +65,7 @@ class Renderer { // this just encapsulates all rendering-based functions for lik
     float globalX = 0;
     float globalY = 0; 
 
+
 }
 
 
@@ -174,6 +175,8 @@ class ObjectClass {
 
     void draw() { // any screen related functions
         // TODO: SCALING eventually ?
+        if (this.visible == false)
+            return;
         pushMatrix();
         translate(Position.x * simulation.scale, Position.y * simulation.scale); // centerize!! (0,0) is now the object's position
         rotate(rotation); // spin everything after this around that point | I love the matrix operations!!

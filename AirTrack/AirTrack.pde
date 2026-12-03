@@ -40,16 +40,17 @@ void setup() {
         new DrawPos("point", new PVector(50, 0)),
         new DrawPos("point", new PVector(0, 50))
     });
+    test.visible = false;
 
     
     testRunway = new Runway (300, 300, 300, PI,  "runwayTEst");  //float centerX, float centerY, float length, float rotation(radians), String name
 
     
 
-    Plane plane1 = new Plane(100, 150, 0, 1.5, color(230), "Test Plane1"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
+    Plane plane1 = new Plane(100, 150, 0, 0.5, color(230), "Test Plane1"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
 
 
-    Plane plane2 = new Plane(100, 400, 20, 1.5, color(230), "Test Plane2"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
+    Plane plane2 = new Plane(100, 400, 20, 0.5, color(230), "Test Plane2"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
     
     Objects.add(plane1);
     Objects.add(plane2);
@@ -61,6 +62,7 @@ void setup() {
     
 
     testairport = new Airport ("test"); // only takes a name
+    
     test.debug();
     
 }
