@@ -24,6 +24,7 @@ class Weather {
     if (this.condition.equals("snow")) {
       for (int i = 0; i < 200; i++) {
         fill(255);
+        noStroke();
         circle (snowPos[i].x, snowPos[i].y, snowSize[i]);
     
         snowPos[i].x += random(-1,1);
@@ -75,6 +76,7 @@ class Weather {
 
    }
   }//end of method
-    
+  
+ 
   
 }//end of class

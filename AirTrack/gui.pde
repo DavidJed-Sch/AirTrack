@@ -14,25 +14,64 @@
  * =========================================================
  */
 
-synchronized public void win_draw1(PApplet appc, GWinData data) { //_CODE_:window1:702572:
+synchronized public void win_draw1(PApplet appc, GWinData data) { //_CODE_:AirTrack_Controls:702572:
   appc.background(230);
-} //_CODE_:window1:702572:
+} //_CODE_:AirTrack_Controls:702572:
 
-public void paused(GButton source, GEvent event) { //_CODE_:pauseButton:279784:
-  if (!paused) {
-   noLoop();
-   pauseButton.setText("unpause");
-   pauseButton.setLocalColorScheme(1);
+public void weatherPicked(GDropList source, GEvent event) { //_CODE_:Weather:768088:
+  
+  int weatherType = Weather.getSelectedIndex();
+  
+  if (weatherType == 0){
+    BgColor = color(50, 150, 60);
+    CurrWeather.condition = "clear";
+  }
+    
+  else if (weatherType == 1) {
+    BgColor = color(50, 150, 60);
+    CurrWeather.condition = "rain";
+    }
+    
+  else if (weatherType == 2){
+    BgColor = color(50, 150, 60);
+    CurrWeather.condition  = "storm";
+   }   
+   
+  else if (weatherType == 3){
+    CurrWeather.condition = "snow";
+    BgColor = color (#8A8BD8);
   }
   
-  else {
-    loop();
-    pauseButton.setText("pause");
-    pauseButton.setLocalColorScheme(0);
-  }  
-    
-  paused = !paused;
-} //_CODE_:pauseButton:279784:
+} //_CODE_:Weather:768088:
+
+public void windSpeedChange(GSlider source, GEvent event) { //_CODE_:Wind_Speed:206192:
+  windSpeed= Wind_Speed.getValueF();
+  
+} //_CODE_:Wind_Speed:206192:
+
+public void dropList1_click1(GDropList source, GEvent event) { //_CODE_:Emergency:413760:
+  println("Emergency - GDropList >> GEvent." + event + " @ " + millis());
+} //_CODE_:Emergency:413760:
+
+public void environmentTabClicked(GButton source, GEvent event) { //_CODE_:button1:500464:
+  
+  environmentScreen();
+  
+} //_CODE_:button1:500464:
+
+public void designerTabClicked(GButton source, GEvent event) { //_CODE_:designerTab:866276:
+  
+  designerScreen();
+  println("designerTab - GButton >> GEvent." + event + " @ " + millis());
+} //_CODE_:designerTab:866276:
+
+public void economicsTabClicked(GButton source, GEvent event) { //_CODE_:economicsTab:338188:
+  println("button1 - GButton >> GEvent." + event + " @ " + millis());
+} //_CODE_:economicsTab:338188:
+
+public void placeObjects(GDropList source, GEvent event) { //_CODE_:placeObjectChooser:620167:
+  println("placeObjectChooser - GDropList >> GEvent." + event + " @ " + millis());
+} //_CODE_:placeObjectChooser:620167:
 
 
 
@@ -43,18 +82,85 @@ public void createGUI(){
   G4P.setGlobalColorScheme(GCScheme.BLUE_SCHEME);
   G4P.setMouseOverEnabled(false);
   surface.setTitle("Sketch Window");
-  window1 = GWindow.getWindow(this, "Window title", 0, 0, 250, 200, JAVA2D);
-  window1.noLoop();
-  window1.setActionOnClose(G4P.KEEP_OPEN);
-  window1.addDrawHandler(this, "win_draw1");
-  pauseButton = new GButton(window1, 10, 18, 94, 36);
-  pauseButton.setText("pause");
-  pauseButton.setLocalColorScheme(GCScheme.RED_SCHEME);
-  pauseButton.addEventHandler(this, "paused");
-  window1.loop();
+  AirTrack_Controls = GWindow.getWindow(this, "AirTrack_Controls", 0, 0, 300, 300, JAVA2D);
+  AirTrack_Controls.noLoop();
+  AirTrack_Controls.setActionOnClose(G4P.KEEP_OPEN);
+  AirTrack_Controls.addDrawHandler(this, "win_draw1");
+  environmentTab = new GLabel(AirTrack_Controls, 0, 40, 300, 36);
+  environmentTab.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  environmentTab.setText("Environment");
+  environmentTab.setLocalColorScheme(GCScheme.GREEN_SCHEME);
+  environmentTab.setOpaque(true);
+  Weather = new GDropList(AirTrack_Controls, 128, 99, 116, 72, 3, 10);
+  Weather.setItems(loadStrings("list_768088"), 0);
+  Weather.setLocalColorScheme(GCScheme.GREEN_SCHEME);
+  Weather.addEventHandler(this, "weatherPicked");
+  Wind_Speed = new GSlider(AirTrack_Controls, 128, 137, 120, 44, 10.0);
+  Wind_Speed.setShowLimits(true);
+  Wind_Speed.setLimits(1.0, 0.0, 10.0);
+  Wind_Speed.setNbrTicks(9);
+  Wind_Speed.setShowTicks(true);
+  Wind_Speed.setNumberFormat(G4P.DECIMAL, 1);
+  Wind_Speed.setLocalColorScheme(GCScheme.GREEN_SCHEME);
+  Wind_Speed.setOpaque(false);
+  Wind_Speed.addEventHandler(this, "windSpeedChange");
+  Emergency = new GDropList(AirTrack_Controls, 130, 208, 119, 120, 3, 10);
+  Emergency.setItems(loadStrings("list_413760"), 0);
+  Emergency.setLocalColorScheme(GCScheme.GREEN_SCHEME);
+  Emergency.addEventHandler(this, "dropList1_click1");
+  weatherLabel = new GLabel(AirTrack_Controls, 14, 97, 80, 20);
+  weatherLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  weatherLabel.setText("Weather");
+  weatherLabel.setLocalColorScheme(GCScheme.GREEN_SCHEME);
+  weatherLabel.setOpaque(false);
+  WindSpeed = new GLabel(AirTrack_Controls, 13, 148, 80, 20);
+  WindSpeed.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  WindSpeed.setText("Wind Speed");
+  WindSpeed.setLocalColorScheme(GCScheme.GREEN_SCHEME);
+  WindSpeed.setOpaque(false);
+  EmergencyLabel = new GLabel(AirTrack_Controls, 13, 210, 95, 20);
+  EmergencyLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  EmergencyLabel.setText("Emergencies");
+  EmergencyLabel.setLocalColorScheme(GCScheme.GREEN_SCHEME);
+  EmergencyLabel.setOpaque(false);
+  button1 = new GButton(AirTrack_Controls, 100, 0, 100, 40);
+  button1.setText("Environment");
+  button1.setLocalColorScheme(GCScheme.GREEN_SCHEME);
+  button1.addEventHandler(this, "environmentTabClicked");
+  designerTab = new GButton(AirTrack_Controls, 0, 0, 100, 40);
+  designerTab.setText("Design");
+  designerTab.addEventHandler(this, "designerTabClicked");
+  economicsTab = new GButton(AirTrack_Controls, 200, 0, 100, 40);
+  economicsTab.setText("Economics");
+  economicsTab.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
+  economicsTab.addEventHandler(this, "economicsTabClicked");
+  PlaceObjectsLabel = new GLabel(AirTrack_Controls, 12, 97, 80, 20);
+  PlaceObjectsLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  PlaceObjectsLabel.setText("Place Object");
+  PlaceObjectsLabel.setOpaque(false);
+  placeObjectChooser = new GDropList(AirTrack_Controls, 129, 98, 115, 80, 3, 10);
+  placeObjectChooser.setItems(loadStrings("list_620167"), 0);
+  placeObjectChooser.addEventHandler(this, "placeObjects");
+  designTabLabel = new GLabel(AirTrack_Controls, 0, 40, 300, 36);
+  designTabLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  designTabLabel.setText("Design");
+  designTabLabel.setOpaque(true);
+  AirTrack_Controls.loop();
 }
 
 // Variable declarations 
 // autogenerated do not edit
-GWindow window1;
-GButton pauseButton; 
+GWindow AirTrack_Controls;
+GLabel environmentTab; 
+GDropList Weather; 
+GSlider Wind_Speed; 
+GDropList Emergency; 
+GLabel weatherLabel; 
+GLabel WindSpeed; 
+GLabel EmergencyLabel; 
+GButton button1; 
+GButton designerTab; 
+GButton economicsTab; 
+GLabel PlaceObjectsLabel; 
+GDropList placeObjectChooser; 
+GLabel designTabLabel; 

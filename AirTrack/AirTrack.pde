@@ -3,14 +3,16 @@
 import g4p_controls.*;
 
 //GLOBAL VARIABLES
-Weather weather = new Weather("clear");
+Weather CurrWeather = new Weather("clear");
 PVector[] snowPos = new PVector [200];
 float[] snowSize = new float [200]; 
 float[] snowSpeed = new float [200];
 PVector[] rainPos = new PVector [100];
 float[] rainSize = new float [100]; 
 float[] rainSpeed = new float [100];
+float windSpeed = 1;
 ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object information here..
+color BgColor = color(50, 150, 60);
 Renderer simulation = new Renderer(); // global rendering parameters
 
 boolean paused = false;
@@ -32,9 +34,14 @@ void setup() {
     createGUI();
     println("Hello from AirTrack!!");
 
+    PlaceObjectsLabel.setVisible(false);
+    placeObjectChooser.setVisible(false);
+    designTabLabel.setVisible(false);
+
     
-    weather.snowvals();
-    weather.rainvals();
+    CurrWeather.snowvals();
+    CurrWeather.rainvals();
+    
     test = new ObjectClass(100, 100, "Test", new DrawPos[] { // float centerX, float centerY, String objectName, DrawPos[] coordinates
         new DrawPos("point", new PVector(0, 0)),
         new DrawPos("point", new PVector(50, 0)),
@@ -77,7 +84,7 @@ void setup() {
     
 
 void draw() {
-    background(50, 150, 60); //temp bg
+    background(BgColor); //temp bg
     
     testRunway.draw();
     
@@ -99,9 +106,6 @@ void draw() {
       }
     }
       
-    weather.snow();
-    weather.rain();
-    weather.storm();
 
     x_t++;
     test.Position = new PVector(x_t, 100);
@@ -114,8 +118,13 @@ void draw() {
 
     for (ObjectClass obj : Objects) {
         obj.update();
-        obj.draw();
+        obj.draw();    
     }
+    
+    
+    CurrWeather.snow();
+    CurrWeather.rain();
+    CurrWeather.storm();
 }
 
 
