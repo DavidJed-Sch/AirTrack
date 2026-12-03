@@ -41,20 +41,23 @@ int incremementID() { // maybe just do it manugally but idk if we want more stuf
     return IDCount;
 }
 
-int getObjectByName(String name) { // O(N)
-    for (object : Objects) {
-        if (object.name.equals(name)) {
-            return object;
+
+ObjectClass getObjectByName(String name) { // O(N)
+    for (ObjectClass objectItem : Objects) {
+        if (objectItem.objectName.equals(name)) {
+            return objectItem;
         }
     }
+    return null; // sometimes none can be found
 }
 
-int getObjectByID(int ID) { // O(N)
-    for (object : Objects) {
-        if (object.ID == (ID)) {
-            return object;
+ObjectClass getObjectByID(int ID) { // O(N)
+    for (ObjectClass objectItem : Objects) {
+        if (objectItem.ID == ID) {
+            return (ObjectClass) objectItem;
         }
     }
+    return null; 
 }
 
 class Renderer { // this just encapsulates all rendering-based functions for like getting objects by id or string.
