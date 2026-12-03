@@ -2,6 +2,7 @@ class Airport extends ObjectClass {
   
   //FIELDS 
   ArrayList <ObjectClass> airComponents;    //includes runways, planes, docks etc
+  // maybe make this a list of ids/strings? I have a function to get the object by ID & Name :melt:
  
   //CONSTRUCTOR
   Airport (String name){

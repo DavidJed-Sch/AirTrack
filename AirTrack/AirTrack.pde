@@ -50,10 +50,7 @@ void setup() {
 void draw() {
     background(0); //temp bg
 
-    for (ObjectClass obj : Objects) {
-        obj.update();
-        obj.draw();
-    }
+
     weather.snow();
     weather.rain();
     weather.storm();
@@ -65,7 +62,12 @@ void draw() {
     
     testRunway.draw();
     testairport.draw();
-    
+
+
+    for (ObjectClass obj : Objects) {
+        obj.update();
+        obj.draw();
+    }
 }
 
 
