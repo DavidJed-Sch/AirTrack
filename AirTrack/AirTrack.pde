@@ -14,7 +14,7 @@ float windSpeed = 1;
 ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object information here..
 color BgColor = color(50, 150, 60);
 Renderer simulation = new Renderer(); // global rendering parameters
-ArrayList<ObjectClass> trackedObjects;
+ArrayList<ObjectClass> trackedObjects = new ArrayList<>();
 boolean displayTime = true;
 boolean paused = false;
 int screen = 0;
@@ -87,79 +87,86 @@ void setup() {
 
 void draw() {
     background(BgColor); //temp bg
-    timeOfDay = timeOfDay + 24 / (daySeconds * frameRate);
-    if (timeOfDay >=24){
-      timeOfDay = 0;
-      dayCount += 1;
-    
-    }
-    
-    
-    testRunway.draw();
-    
-  if(frameCount - lastSpawn >= spawnSeconds * frameRate) {
-    spawnDeparture();
-    lastSpawn = frameCount;
-    }
-    
-    for (int i = Objects.size() -1; i >= 0; i--){
-      ObjectClass obj = Objects.get(i);
-      obj.update();
-  
-      obj.draw();
+
+    if (!paused) {
+      timeOfDay = timeOfDay + 24 / (daySeconds * frameRate);
+      if (timeOfDay >=24){
+        timeOfDay = 0;
+        dayCount += 1;
       
-      
-      
-      if (obj.Position.x < 0 || obj.Position.x > 1000 || obj.Position.y <0 || obj.Position.y > 600) {
-        Objects.remove(i);
       }
-    }
       
-
-    x_t++;
-    test.Position = new PVector(x_t, 100);
-    test.rotation = (float) x_t/100;
-    test.draw();
+      
+      testRunway.draw();
+      
+    if(frameCount - lastSpawn >= spawnSeconds * frameRate) {
+      spawnDeparture();
+      lastSpawn = frameCount;
+      }
+      
+      for (int i = Objects.size() -1; i >= 0; i--){
+        ObjectClass obj = Objects.get(i);
+        obj.update();
     
-    testRunway.draw();
-    testairport.draw();
+        obj.draw();
+        
+        
+        
+        if (obj.Position.x < 0 || obj.Position.x > 1000 || obj.Position.y <0 || obj.Position.y > 600) {
+          Objects.remove(i);
+        }
+      }
+        
 
+      x_t++;
+      test.Position = new PVector(x_t, 100);
+      test.rotation = (float) x_t/100;
+      test.draw();
+      
+      testRunway.draw();
+      testairport.draw();
+
+
+      for (ObjectClass obj : Objects) {
+          obj.update();    
+      }
+      
+      fill(255);
+      textSize(16);
+      
+      int hours = int(timeOfDay);
+      int minutes = int((timeOfDay - hours) * 60);
+      
+      String ampm = "AM";
+      if (hours >= 12){
+        ampm = "PM";
+      }
+      
+      int shownHour = hours % 12;
+      if (shownHour == 0){
+        shownHour = 12;
+      }
+
+      String minuteText = "" + minutes;
+      if (minutes < 10){
+        minuteText = "0" + minutes;
+      }
+      
+      if (displayTime) {
+        textSize(25);
+        text("Day " + dayCount, 10, 25);
+        text(shownHour + ":" + minuteText + "" + ampm, 10, 50);
+      }
+      
+      CurrWeather.snow();
+      CurrWeather.rain();
+      CurrWeather.storm();
+    }
 
     for (ObjectClass obj : Objects) {
-        obj.update();
-        obj.draw();    
+      obj.draw();
     }
-    
-    fill(255);
-    textSize(16);
-    
-    int hours = int(timeOfDay);
-    int minutes = int((timeOfDay - hours) * 60);
-    
-    String ampm = "AM";
-    if (hours >= 12){
-      ampm = "PM";
-    }
-    
-    int shownHour = hours % 12;
-    if (shownHour == 0){
-      shownHour = 12;
-    }
-
-    String minuteText = "" + minutes;
-    if (minutes < 10){
-      minuteText = "0" + minutes;
-    }
-    
-     if (displayTime) {
-      textSize(25);
-      text("Day " + dayCount, 10, 25);
-      text(shownHour + ":" + minuteText + "" + ampm, 10, 50);
-    }
-    
-    CurrWeather.snow();
-    CurrWeather.rain();
-    CurrWeather.storm();
+    //printArray(trackedObjects);
 }
 
 
@@ -168,13 +175,17 @@ void mousePressed() {    // here temporarily just testing things...
     //click to move the runway to your mouse
     float setPosX = mouseX;
     float setPosY = mouseY;
-    testRunway.Position.x = setPosX;
-    testRunway.Position.y = setPosY;
+    //testRunway.Position.x = setPosX;
+    //testRunway.Position.y = setPosY;
     //simulation.scale*=0.97; // scaling works; however movement based tasks will have to be accounted for as well.
 
     //printArray(simulation.findObjectsInPoint(setPosX, setPosY)); // testing
     trackedObjects = simulation.findObjectsInPoint(setPosX, setPosY);
-    simulation.selectObject(trackedObjects.get(trackedObjects.size() - 1));
-    simulation.lastHighlightedObject.debug();
-    objectInteract();
+
+    if (trackedObjects != null && !trackedObjects.isEmpty()) {
+      simulation.selectObject(trackedObjects.get(trackedObjects.size() - 1));
+      simulation.lastHighlightedObject.debug();
+      objectInteract();
+    }
+    
   }

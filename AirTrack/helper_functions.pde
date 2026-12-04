@@ -123,7 +123,7 @@
   
   //If runway selected
   void objectInteract() {
-    if (trackedObjects.get(trackedObjects.size() - 1) instanceof Runway && interactiveLabel.isVisible()) {
+    if (simulation.lastHighlightedObject instanceof Runway && interactiveLabel.isVisible()) {
       interactiveRotations.setVisible(true);
       interactiveRotation.setVisible(true);
     }
@@ -134,7 +134,7 @@
     }
     
     
-    if (trackedObjects.get(trackedObjects.size() - 1) instanceof Plane && interactiveLabel.isVisible())  {
+    if (simulation.lastHighlightedObject instanceof Plane && interactiveLabel.isVisible())  {
       Plane selectedPlane = (Plane) (trackedObjects.get(trackedObjects.size() - 1));
       PlaneInfo.setVisible(true);   
       CustomAirplaneInfoText.setVisible(true);

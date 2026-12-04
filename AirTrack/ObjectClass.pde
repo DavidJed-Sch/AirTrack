@@ -84,6 +84,7 @@ class Renderer { // this just encapsulates all rendering-based functions for lik
             lastHighlightedObject.highlighted = false;
         objectItem.highlighted = true;
         lastHighlightedObject = objectItem;
+        redraw();
     }
 }
 
@@ -203,7 +204,7 @@ class ObjectClass {
         return addShape(points, fillColor);
     }
 
-    PVector getAbsolutePosition(float xPos, float yPos) { // return a copy of the aobject, with absolute positions
+    PVector getAbsolutePosition(float xPos, float yPos) { // return a PVector, with absolute positions
         // this essentially does what draw function does; however this is manual implementation so we can get the true coordinates
         // might replace the matrix tools with this function for simplicity so I dont have to update both.
 
@@ -221,7 +222,7 @@ class ObjectClass {
 
 
 
-    // PNPOLY/Jordan Curve Theorem for polygon intersctions
+    // Even-odd rule
     // https://en.wikipedia.org/wiki/Point_in_polygon -- in case anyone is interested in also reading it!!
     boolean isPointInObject(float xPos, float yPos) {
         boolean isInsideAnywhere = false;
@@ -254,7 +255,7 @@ class ObjectClass {
             }
             if (isInsidePart) {
                 isInsideAnywhere = true;
-                return isInsideAnywhere; // skip redundant checks, unless we want to know the EXACT parts :melt:
+                return isInsideAnywhere; // skip redundant checks, unless we want to know the EXACT parts point intersects in object
             }
         }
 
