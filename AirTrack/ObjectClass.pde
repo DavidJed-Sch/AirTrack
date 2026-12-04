@@ -65,6 +65,18 @@ class Renderer { // this just encapsulates all rendering-based functions for lik
     float globalX = 0;
     float globalY = 0; 
 
+    ArrayList<ObjectClass> findObjectsInPoint(float xPos, float yPos) {
+        ArrayList<ObjectClass> foundObjects = new ArrayList<ObjectClass>();
+
+        printArray(Objects);
+        for (ObjectClass objectItem : Objects) {
+            println(objectItem.isPointInObject(xPos, yPos));
+            if (objectItem.isPointInObject(xPos, yPos))
+                foundObjects.add(objectItem);
+
+        }
+        return foundObjects; // last item in order is PRIORITY by draw engine
+    }
 
 }
 
@@ -77,6 +89,7 @@ class DrawPos {
         this.drawType = drawType;
         this.pos = pos;
     }
+
 }
 
 // Shapes inside Object class
@@ -114,7 +127,7 @@ class ShapePart {
                 curveVertex(p.pos.x, p.pos.y);
             } else if (p.drawType.equals("point")) {
                 vertex(p.pos.x, p.pos.y);
-            } // im not doing bezier because we dont really need it right now | maybe in future update?
+            }
         }
         endShape(CLOSE);
     }
@@ -141,6 +154,7 @@ class ObjectClass {
         this.ID = incremementID();
         this.objectName = objectName;
         this.visible = true;
+        Objects.add(this);
     }
 
     // adds a simple custom shape inside the object
@@ -172,6 +186,65 @@ class ObjectClass {
         }
         return addShape(points, fillColor);
     }
+
+    PVector getAbsolutePosition(float xPos, float yPos) { // return a copy of the aobject, with absolute positions
+        // this essentially does what draw function does; however this is manual implementation so we can get the true coordinates
+        // might replace the matrix tools with this function for simplicity so I dont have to update both.
+
+        // rotate object
+        float xPosR = (xPos * cos(this.rotation)) - (yPos * sin(this.rotation)); // quite useful we learned this!
+        float yPosR = (xPos * sin(this.rotation)) + (yPos * cos(this.rotation));
+
+        // translate and scale object
+        return new PVector(
+            (Position.x + xPosR) * simulation.scale,
+            (Position.y + yPosR) * simulation.scale
+        );
+
+    }
+
+
+
+    // PNPOLY/Jordan Curve Theorem for polygon intersctions
+    // https://en.wikipedia.org/wiki/Point_in_polygon -- in case anyone is interested in also reading it!!
+    boolean isPointInObject(float xPos, float yPos) {
+        boolean isInsideAnywhere = false;
+        
+
+        for (ShapePart shape : parts) {
+
+            boolean isInsidePart = false; // might not be needed
+            
+            DrawPos coord2DrawPos = shape.points[shape.points.length - 1]; // get last point in polygon (p2 = p1 - 1)
+            PVector coord2 = getAbsolutePosition(coord2DrawPos.pos.x, coord2DrawPos.pos.y);
+            
+            for (DrawPos coord1DrawPos : shape.points) { // TODO: Cleanup code for readability
+                // find intersections within the y dimention.
+                PVector coord1 = getAbsolutePosition(coord1DrawPos.pos.x, coord1DrawPos.pos.y);
+                
+
+                boolean crossesY = (coord1.y > yPos) != (coord2.y > yPos); // is point between 2 coordinates
+
+                if (crossesY) {
+                    float intersectX = (coord2.x - coord1.x) * (yPos - coord1.y) / (coord2.y - coord1.y) + coord1.x; // Linear interpolate point coordinates
+
+                    if (intersectX > xPos)
+                        isInsidePart = !isInsidePart;
+                }
+
+                coord2 = coord1;
+
+            }
+            if (isInsidePart) {
+                isInsideAnywhere = true;
+                return isInsideAnywhere; // skip redundant checks, unless we want to know the EXACT parts :melt:
+            }
+        }
+
+
+        return isInsideAnywhere;
+    }
+
 
     void draw() { // any screen related functions
         // TODO: SCALING eventually ?

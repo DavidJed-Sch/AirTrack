@@ -130,10 +130,12 @@ void draw() {
 
  
 void mousePressed() {    // here temporarily just testing things...
-     //click to move the runway to your mouse
-     float setPosX = mouseX;
-     float setPosY = mouseY;
-     testRunway.Position.x = setPosX;
-     testRunway.Position.y = setPosY;
-     simulation.scale*=0.97; // scaling works; however movement based tasks will have to be accounted for as well.
-    }
+    //click to move the runway to your mouse
+    float setPosX = mouseX;
+    float setPosY = mouseY;
+    testRunway.Position.x = setPosX;
+    testRunway.Position.y = setPosY;
+    //simulation.scale*=0.97; // scaling works; however movement based tasks will have to be accounted for as well.
+
+    printArray(simulation.findObjectsInPoint(setPosX, setPosY)); // testing
+  }
