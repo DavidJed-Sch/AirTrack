@@ -23,6 +23,10 @@ int screen = 0;
 int lastSpawn = 0; 
 float spawnSeconds = 3;
 
+float timeOfDay = 0;
+float daySeconds = 60;
+int dayCount = 1;
+
 ObjectClass test;
 Runway testRunway;
 Airport testairport;
@@ -86,6 +90,13 @@ void setup() {
 
 void draw() {
     background(BgColor); //temp bg
+    timeOfDay = timeOfDay + 24 / (daySeconds * frameRate);
+    if (timeOfDay >=24){
+      timeOfDay = 0;
+      dayCount += 1;
+    
+    }
+    
     
     testRunway.draw();
     
@@ -121,6 +132,30 @@ void draw() {
         obj.update();
         obj.draw();    
     }
+    
+    fill(255);
+    textSize(16);
+    
+    int hours = int(timeOfDay);
+    int minutes = int((timeOfDay - hours) * 60);
+    
+    String ampm = "AM";
+    if (hours >= 12){
+      ampm = "PM";
+    }
+    
+    int shownHour = hours % 12;
+    if (shownHour == 0){
+      shownHour = 12;
+    }
+
+    String minuteText = "" + minutes;
+    if (minutes < 10){
+      minuteText = "0" + minutes;
+    }
+    
+    text("Day" + dayCount, 10, 20);
+    text(shownHour + ":" + minuteText + "" + ampm, 10, 40);
     
     
     CurrWeather.snow();
