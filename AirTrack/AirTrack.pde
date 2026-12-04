@@ -14,6 +14,7 @@ float windSpeed = 1;
 ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object information here..
 color BgColor = color(50, 150, 60);
 Renderer simulation = new Renderer(); // global rendering parameters
+ArrayList<ObjectClass> trackedObjects;
 
 boolean paused = false;
 int screen = 0;
@@ -137,5 +138,7 @@ void mousePressed() {    // here temporarily just testing things...
     testRunway.Position.y = setPosY;
     //simulation.scale*=0.97; // scaling works; however movement based tasks will have to be accounted for as well.
 
-    printArray(simulation.findObjectsInPoint(setPosX, setPosY)); // testing
+    //printArray(simulation.findObjectsInPoint(setPosX, setPosY)); // testing
+    trackedObjects = simulation.findObjectsInPoint(setPosX, setPosY);
+    simulation.selectObject(trackedObjects.get(trackedObjects.size() - 1));
   }

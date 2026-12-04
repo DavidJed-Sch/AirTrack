@@ -64,13 +64,14 @@ class Renderer { // this just encapsulates all rendering-based functions for lik
     float scale = 1.0;
     float globalX = 0;
     float globalY = 0; 
+    ObjectClass lastHighlightedObject = null;
 
     ArrayList<ObjectClass> findObjectsInPoint(float xPos, float yPos) {
         ArrayList<ObjectClass> foundObjects = new ArrayList<ObjectClass>();
 
-        printArray(Objects);
+        //printArray(Objects);
         for (ObjectClass objectItem : Objects) {
-            println(objectItem.isPointInObject(xPos, yPos));
+            //println(objectItem.isPointInObject(xPos, yPos));
             if (objectItem.isPointInObject(xPos, yPos))
                 foundObjects.add(objectItem);
 
@@ -78,6 +79,12 @@ class Renderer { // this just encapsulates all rendering-based functions for lik
         return foundObjects; // last item in order is PRIORITY by draw engine
     }
 
+    void selectObject(ObjectClass objectItem) {
+        if (lastHighlightedObject != null)
+            lastHighlightedObject.highlighted = false;
+        objectItem.highlighted = true;
+        lastHighlightedObject = objectItem;
+    }
 }
 
 
@@ -99,6 +106,7 @@ class ShapePart {
     color strokeColor = color(0);
     float strokeW = 1;
     boolean hasStroke = false; // no outline by default
+    boolean highlighted = false;
 
     ShapePart(DrawPos[] points, color fillColor) {
         this.points = points;
@@ -112,6 +120,7 @@ class ShapePart {
         strokeW = weight;
     }
 
+
     void draw() {
         fill(fillColor);
         if (hasStroke) {
@@ -119,6 +128,11 @@ class ShapePart {
             strokeWeight(strokeW);
         } else {
             noStroke();
+        }
+        // check to see if we highlighted object
+        if (highlighted) {
+            stroke(color(255));
+            strokeWeight(2);
         }
 
         beginShape();
@@ -143,6 +157,7 @@ class ObjectClass {
     int ID;
     String objectName;
     boolean visible; // seems important to add as well
+    boolean highlighted;
     
     // void ObjectClass() { // test one ?
     //    return;
@@ -154,6 +169,7 @@ class ObjectClass {
         this.ID = incremementID();
         this.objectName = objectName;
         this.visible = true;
+        this.highlighted = false;
         Objects.add(this);
     }
 
@@ -255,6 +271,12 @@ class ObjectClass {
         rotate(rotation); // spin everything after this around that point | I love the matrix operations!!
         scale(simulation.scale);
         for (ShapePart part : parts) {
+            if (this.highlighted) {
+                part.highlighted = true;
+            } else {
+                part.highlighted = false;
+
+            }
             part.draw();
         }
         popMatrix();
