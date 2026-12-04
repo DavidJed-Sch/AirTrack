@@ -176,4 +176,5 @@ void mousePressed() {    // here temporarily just testing things...
     //printArray(simulation.findObjectsInPoint(setPosX, setPosY)); // testing
     trackedObjects = simulation.findObjectsInPoint(setPosX, setPosY);
     simulation.selectObject(trackedObjects.get(trackedObjects.size() - 1));
+    simulation.lastHighlightedObject.debug();
   }
