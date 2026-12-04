@@ -15,7 +15,7 @@ ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object inf
 color BgColor = color(50, 150, 60);
 Renderer simulation = new Renderer(); // global rendering parameters
 ArrayList<ObjectClass> trackedObjects;
-
+boolean displayTime = true;
 boolean paused = false;
 int screen = 0;
 
@@ -39,10 +39,7 @@ void setup() {
     createGUI();
     println("Hello from AirTrack!!");
 
-    PlaceObjectsLabel.setVisible(false);
-    placeObjectChooser.setVisible(false);
-    designTabLabel.setVisible(false);
-
+    designerScreen();
     
     CurrWeather.snowvals();
     CurrWeather.rainvals();
@@ -55,8 +52,8 @@ void setup() {
     test.visible = false;
 
     
-    testRunway = new Runway (300, 300, 300, PI,  "runwayTEst");  //float centerX, float centerY, float length, float rotation(radians), String name
-    testRunway.rotation = 45;
+    testRunway = new Runway (300, 300, 300, PI,  "runwayTest");  //float centerX, float centerY, float length, float rotation(radians), String name
+    testRunway.rotation = 0;
     
 
     Plane plane1 = new Plane(100, 150, 0, 0.5, color(230), "Test Plane1"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
@@ -154,9 +151,11 @@ void draw() {
       minuteText = "0" + minutes;
     }
     
-    text("Day" + dayCount, 10, 20);
-    text(shownHour + ":" + minuteText + "" + ampm, 10, 40);
-    
+     if (displayTime) {
+      textSize(25);
+      text("Day " + dayCount, 10, 25);
+      text(shownHour + ":" + minuteText + "" + ampm, 10, 50);
+    }
     
     CurrWeather.snow();
     CurrWeather.rain();
@@ -177,4 +176,5 @@ void mousePressed() {    // here temporarily just testing things...
     trackedObjects = simulation.findObjectsInPoint(setPosX, setPosY);
     simulation.selectObject(trackedObjects.get(trackedObjects.size() - 1));
     simulation.lastHighlightedObject.debug();
+    objectInteract();
   }
