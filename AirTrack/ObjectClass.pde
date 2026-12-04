@@ -225,7 +225,8 @@ class ObjectClass {
     // https://en.wikipedia.org/wiki/Point_in_polygon -- in case anyone is interested in also reading it!!
     boolean isPointInObject(float xPos, float yPos) {
         boolean isInsideAnywhere = false;
-        
+        if (!this.visible)
+            return false; // dont check invisible objects.
 
         for (ShapePart shape : parts) {
 

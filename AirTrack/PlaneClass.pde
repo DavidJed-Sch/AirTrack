@@ -39,6 +39,7 @@ class Plane extends ObjectClass {
           Position.set(target.x, target.y);
           speed = 0;
           target = null;
+          this.visible = false;
           return;
         }
         
