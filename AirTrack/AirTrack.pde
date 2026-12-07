@@ -1,7 +1,6 @@
 // This is the main Processing file.
 
 import g4p_controls.*;
-
 //GLOBAL VARIABLES
 Weather CurrWeather = new Weather("clear");
 PVector[] snowPos = new PVector [200];
@@ -18,7 +17,8 @@ ArrayList<ObjectClass> trackedObjects = new ArrayList<>();
 boolean displayTime = true;
 boolean paused = false;
 int screen = 0;
-
+boolean placingObject = false;
+String selectedObject;
 
 int lastSpawn = 0; 
 float spawnSeconds = 3;
@@ -158,23 +158,36 @@ void draw() {
         text(shownHour + ":" + minuteText + "" + ampm, 10, 50);
       }
       
-      CurrWeather.snow();
-      CurrWeather.rain();
-      CurrWeather.storm();
     }
 
     for (ObjectClass obj : Objects) {
       obj.draw();
     }
     //printArray(trackedObjects);
+    
+    CurrWeather.snow();
+    CurrWeather.rain();
+    CurrWeather.storm();
 }
 
 
  
 void mousePressed() {    // here temporarily just testing things...
-    //click to move the runway to your mouse
     float setPosX = mouseX;
     float setPosY = mouseY;
+    
+    
+     if (placingObject){
+      if (selectedObject.equals("Runway")) {
+        Runway demo = new Runway (setPosX, setPosY, 300, 0, "demo Runway");
+        Objects.add(demo);      
+      }
+    placingObject = false;
+    return;
+    }
+    
+    //click to move the runway to your mouse
+
     //testRunway.Position.x = setPosX;
     //testRunway.Position.y = setPosY;
     //simulation.scale*=0.97; // scaling works; however movement based tasks will have to be accounted for as well.

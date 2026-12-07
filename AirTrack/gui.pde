@@ -69,7 +69,10 @@ public void economicsTabClicked(GButton source, GEvent event) { //_CODE_:economi
 } //_CODE_:economicsTab:338188:
 
 public void placeObjects(GDropList source, GEvent event) { //_CODE_:placeObjectChooser:620167:
-  println("placeObjectChooser - GDropList >> GEvent." + event + " @ " + millis());
+  selectedObject = placeObjectChooser.getSelectedText();
+  placingObject = true;
+  
+  println("selected  " + selectedObject);
 } //_CODE_:placeObjectChooser:620167:
 
 public void interactiveTabClicked(GButton source, GEvent event) { //_CODE_:interactiveTab:778377:
@@ -77,8 +80,7 @@ public void interactiveTabClicked(GButton source, GEvent event) { //_CODE_:inter
 } //_CODE_:interactiveTab:778377:
 
 public void changeRotation(GSlider source, GEvent event) { //_CODE_:rotationSlider:632705:
- 
-  println("rotationSlider - GSlider >> GEvent." + event + " @ " + millis());
+   trackedObjects.get(trackedObjects.size() - 1).rotation = rotationSlider.getValueI() * PI/2; 
 } //_CODE_:rotationSlider:632705:
 
 public void changeInfluxPeople(GSlider source, GEvent event) { //_CODE_:influxPeopleSlider:373112:
@@ -86,7 +88,7 @@ public void changeInfluxPeople(GSlider source, GEvent event) { //_CODE_:influxPe
 } //_CODE_:influxPeopleSlider:373112:
 
 public void interactiveRotation_change(GSlider source, GEvent event) { //_CODE_:interactiveRotation:283034:
-  trackedObjects.get(trackedObjects.size() - 1).rotation = interactiveRotation.getValueI() * PI/2; 
+  trackedObjects.get(trackedObjects.size() - 1).rotation = interactiveRotation.getValueF() * PI/2; 
 } //_CODE_:interactiveRotation:283034:
 
 public void TimeCheckboxClicked(GCheckbox source, GEvent event) { //_CODE_:showTimeCheckBox:311214:
@@ -101,7 +103,7 @@ public void TimeCheckboxClicked(GCheckbox source, GEvent event) { //_CODE_:showT
 public void simulationPaused(GButton source, GEvent event) { //_CODE_:pauseButton:362249:
   
   if (!paused) {
-    noLoop();
+    //noLoop();
     pauseButton.setText("unpause");
     pauseButton.setLocalColorScheme(6);
   }
@@ -256,7 +258,7 @@ public void createGUI(){
   pauseButton.addEventHandler(this, "simulationPaused");
   PlaneInfo = new GLabel(AirTrack_Controls, 17, 120, 185, 114);
   PlaneInfo.setTextAlign(GAlign.LEFT, GAlign.TOP);
-  PlaneInfo.setText("Flight Name:\n \nMax Passenegers:\n \nCurrent # Passengers:\n");
+  PlaneInfo.setText("Flight Status:\n \nMax Passenegers:\n \nCurrent # Passengers:\n");
   PlaneInfo.setLocalColorScheme(GCScheme.RED_SCHEME);
   PlaneInfo.setOpaque(false);
   CustomAirplaneInfoText = new GLabel(AirTrack_Controls, 98, 121, 185, 114);

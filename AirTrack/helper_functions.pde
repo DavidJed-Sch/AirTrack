@@ -34,8 +34,8 @@
     interactiveTabInstructions.setVisible(false);
     interactiveRotations.setVisible(false);
     interactiveRotation.setVisible(false); 
-    PlaneInfo.setVisible(false);      
-
+    PlaneInfo.setVisible(false); 
+    CustomAirplaneInfoText.setVisible(false);
   }
   
   
@@ -61,7 +61,8 @@
     interactiveTabInstructions.setVisible(false);
     interactiveRotations.setVisible(false);
     interactiveRotation.setVisible(false);
-    PlaneInfo.setVisible(false);      
+    PlaneInfo.setVisible(false);  
+    CustomAirplaneInfoText.setVisible(false);
   }
   
   
@@ -87,7 +88,9 @@
     interactiveTabInstructions.setVisible(false);
     interactiveRotations.setVisible(false);
     interactiveRotation.setVisible(false); 
-    PlaneInfo.setVisible(false);      
+    PlaneInfo.setVisible(false); 
+    CustomAirplaneInfoText.setVisible(false);
+
   }
   
   
@@ -113,7 +116,9 @@
     EmergencyLabel.setVisible(false); 
     interactiveRotations.setVisible(false);
     interactiveRotation.setVisible(false); 
-    PlaneInfo.setVisible(false);      
+    PlaneInfo.setVisible(false);   
+    CustomAirplaneInfoText.setVisible(false);
+
   }
   
   
@@ -137,9 +142,8 @@
     if (simulation.lastHighlightedObject instanceof Plane && interactiveLabel.isVisible())  {
       Plane selectedPlane = (Plane) (trackedObjects.get(trackedObjects.size() - 1));
       PlaneInfo.setVisible(true);   
-      CustomAirplaneInfoText.setVisible(true);
       CustomAirplaneInfoText.setText("" + selectedPlane.objectName + "\n" + " " + "\n" + selectedPlane.maxPassengers + "\n" + " " + "\n" + selectedPlane.passengersonBoard);
-      
+      CustomAirplaneInfoText.setVisible(true);
       
     }//end of if
     

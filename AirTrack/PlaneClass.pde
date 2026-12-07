@@ -13,6 +13,7 @@ class Plane extends ObjectClass {
         super(centerX, centerY, name);
         this.rotation = radians(headingDeg);
         this.speed = speed;
+        this.passengersonBoard = (int) round(random(this.maxPassengers));
 
         // Color difference
         color wingColor = color(red(bodyColor) * 0.75, green(bodyColor) * 0.75, blue(bodyColor) * 0.75);
