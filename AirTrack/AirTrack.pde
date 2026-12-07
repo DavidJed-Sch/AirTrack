@@ -155,7 +155,7 @@ void draw() {
       if (displayTime) {
         textSize(25);
         text("Day " + dayCount, 10, 25);
-        text(shownHour + ":" + minuteText + "" + ampm, 10, 50);
+        text(shownHour + ":" + minuteText + " " + ampm, 10, 50);
       }
       
     }
@@ -175,30 +175,19 @@ void draw() {
 void mousePressed() {    // here temporarily just testing things...
     float setPosX = mouseX;
     float setPosY = mouseY;
+            
+    placeObject(setPosX, setPosY);
     
-    
-     if (placingObject){
-      if (selectedObject.equals("Runway")) {
-        Runway demo = new Runway (setPosX, setPosY, 300, 0, "demo Runway");
-        Objects.add(demo);      
-      }
-    placingObject = false;
-    return;
-    }
-    
-    //click to move the runway to your mouse
-
-    //testRunway.Position.x = setPosX;
-    //testRunway.Position.y = setPosY;
-    //simulation.scale*=0.97; // scaling works; however movement based tasks will have to be accounted for as well.
-
-    //printArray(simulation.findObjectsInPoint(setPosX, setPosY)); // testing
     trackedObjects = simulation.findObjectsInPoint(setPosX, setPosY);
 
     if (trackedObjects != null && !trackedObjects.isEmpty()) {
       simulation.selectObject(trackedObjects.get(trackedObjects.size() - 1));
       simulation.lastHighlightedObject.debug();
       objectInteract();
-    }
-    
+    }   
+  }
+  
+  
+  void mouseDragged() {
+       updatePosition();     
   }

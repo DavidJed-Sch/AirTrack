@@ -36,6 +36,10 @@
     interactiveRotation.setVisible(false); 
     PlaneInfo.setVisible(false); 
     CustomAirplaneInfoText.setVisible(false);
+    runWayLength.setVisible(false);
+    runwayLengthLabel.setVisible(false);
+    DockInfo.setVisible(false); 
+    DockCustomInfo.setVisible(false); 
   }
   
   
@@ -45,6 +49,8 @@
     designTabLabel.setVisible(true);
     rotationSlider.setVisible(true);
     rotationLabel.setVisible(true);
+    runWayLength.setVisible(true);
+    runwayLengthLabel.setVisible(true);
     
     //false things
     influxPeopleLabel.setVisible(false);
@@ -63,6 +69,8 @@
     interactiveRotation.setVisible(false);
     PlaneInfo.setVisible(false);  
     CustomAirplaneInfoText.setVisible(false);
+    DockInfo.setVisible(false); 
+    DockCustomInfo.setVisible(false); 
   }
   
   
@@ -90,7 +98,10 @@
     interactiveRotation.setVisible(false); 
     PlaneInfo.setVisible(false); 
     CustomAirplaneInfoText.setVisible(false);
-
+    runWayLength.setVisible(false);
+    runwayLengthLabel.setVisible(false);
+    DockInfo.setVisible(false); 
+    DockCustomInfo.setVisible(false); 
   }
   
   
@@ -118,7 +129,8 @@
     interactiveRotation.setVisible(false); 
     PlaneInfo.setVisible(false);   
     CustomAirplaneInfoText.setVisible(false);
-
+    runWayLength.setVisible(false);
+    runwayLengthLabel.setVisible(false);
   }
   
   
@@ -126,36 +138,84 @@
   
   
   
-  //If runway selected
+  //If an object is selected
   void objectInteract() {
-    if (simulation.lastHighlightedObject instanceof Runway && interactiveLabel.isVisible()) {
+    
+    if (interactiveLabel.isVisible()) {
+    
+    if (simulation.lastHighlightedObject instanceof Runway) {
       interactiveRotations.setVisible(true);
       interactiveRotation.setVisible(true);
     }
-    
     else {
       interactiveRotations.setVisible(false);
       interactiveRotation.setVisible(false);      
     }
     
     
-    if (simulation.lastHighlightedObject instanceof Plane && interactiveLabel.isVisible())  {
+    if (simulation.lastHighlightedObject instanceof Plane)  {
       Plane selectedPlane = (Plane) (trackedObjects.get(trackedObjects.size() - 1));
       PlaneInfo.setVisible(true);   
       CustomAirplaneInfoText.setText("" + selectedPlane.objectName + "\n" + " " + "\n" + selectedPlane.maxPassengers + "\n" + " " + "\n" + selectedPlane.passengersonBoard);
-      CustomAirplaneInfoText.setVisible(true);
-      
-    }//end of if
-    
+      CustomAirplaneInfoText.setVisible(true);      
+    }//end of if  
     else {
       PlaneInfo.setVisible(false); 
-      CustomAirplaneInfoText.setVisible(false);
+      CustomAirplaneInfoText.setVisible(false);   
+    } 
+   
+    
+    if (simulation.lastHighlightedObject instanceof Dock) {
+      DockInfo.setVisible(true);
+      DockCustomInfo.setText("" + int(random(100, 300)));   //JUST RANDOM SO CHANGE LATERRRRRRR
+      DockCustomInfo.setVisible(true);
     }
-    
-    
+    else {
+      DockInfo.setVisible(false); 
+      DockCustomInfo.setVisible(false); 
+    }
+   
+    }//end of if
   }//end of function
+   
+   
+   
+   
+  void updatePosition() {
+   if (designTabLabel.isVisible()) {
+       simulation.lastHighlightedObject.Position.x = mouseX;
+       simulation.lastHighlightedObject.Position.y = mouseY; 
+   }    
+  }//end of function
+
+
+  
+  void placeObject(float x, float y) {
+    if (placingObject){
+      if (selectedObject.equals("Runway")) {
+        Runway userRunway = new Runway (x, y, 300, 0, "UserRunway " + IDCount);
+        Objects.add(userRunway);      
+      }
+    
+    else if (selectedObject.equals("Dock")) {
+       Dock userDock = new Dock (x, y, "UserDock" + IDCount);  
+       Objects.add(userDock);
+     }
+
+    placingObject = false;
+    return;
+  }  
+ }
   
   
   
   
+  
+  void updateSpeed() {
+   if (windSpeed > 2) {
+       
+     
+   }
+    
+  }
     

@@ -35,7 +35,7 @@ class Plane extends ObjectClass {
     void update() { 
       if (target != null) {
         PVector dir = PVector.sub(target, Position);      //From plane to centre of runway     
-
+        
         if (dist(Position.x, Position.y, target.x, target.y) <= max(speed, 1)){
           Position.set(target.x, target.y);
           speed = 0;
@@ -52,9 +52,10 @@ class Plane extends ObjectClass {
       
 
         rotation += turnRate;
-        // move forward along the heading for neow
-        Position.x += cos(rotation) * speed;
-        Position.y += sin(rotation) * speed;
+        // move forward along the heading for now
+        float actualSpeed = this.speed - windSpeed*0.2;    //makes windspeed affect plane movement a bit
+        Position.x += cos(rotation) * actualSpeed;
+        Position.y += sin(rotation) * actualSpeed;
     }
    
     

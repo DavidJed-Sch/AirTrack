@@ -7,11 +7,6 @@ class Airport extends ObjectClass {
   //CONSTRUCTOR
   Airport (String name){
    super( width/2, height/2, name); 
-   
-   //drawing docks <-- for right now these are the same for each airport 
-   addRect (-width/3, height/2.5, 200, 150, color(60));       
-   addRect (0, height/2.5, 200, 150, color(60));
-   addRect (width/3, height/2.5, 200, 150, color(60));
    this.airComponents = new ArrayList();
   }
   

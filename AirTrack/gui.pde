@@ -25,27 +25,31 @@ public void weatherPicked(GDropList source, GEvent event) { //_CODE_:Weather:768
   if (weatherType == 0){
     BgColor = color(50, 150, 60);
     CurrWeather.condition = "clear";
+    Wind_Speed.setValue(1);
   }
     
   else if (weatherType == 1) {
     BgColor = color(50, 150, 60);
     CurrWeather.condition = "rain";
+    Wind_Speed.setValue(3);
     }
     
   else if (weatherType == 2){
     BgColor = color(50, 150, 60);
     CurrWeather.condition  = "storm";
+    Wind_Speed.setValue(5);
    }   
    
   else if (weatherType == 3){
     CurrWeather.condition = "snow";
     BgColor = color (#8A8BD8);
+    Wind_Speed.setValue(4);
   }
   
 } //_CODE_:Weather:768088:
 
 public void windSpeedChange(GSlider source, GEvent event) { //_CODE_:Wind_Speed:206192:
-  windSpeed= Wind_Speed.getValueF();
+  windSpeed = Wind_Speed.getValueF();
   
 } //_CODE_:Wind_Speed:206192:
 
@@ -80,7 +84,7 @@ public void interactiveTabClicked(GButton source, GEvent event) { //_CODE_:inter
 } //_CODE_:interactiveTab:778377:
 
 public void changeRotation(GSlider source, GEvent event) { //_CODE_:rotationSlider:632705:
-   trackedObjects.get(trackedObjects.size() - 1).rotation = rotationSlider.getValueI() * PI/2; 
+   trackedObjects.get(trackedObjects.size() - 1).rotation = rotationSlider.getValueF() * PI/2; 
 } //_CODE_:rotationSlider:632705:
 
 public void changeInfluxPeople(GSlider source, GEvent event) { //_CODE_:influxPeopleSlider:373112:
@@ -117,6 +121,15 @@ public void simulationPaused(GButton source, GEvent event) { //_CODE_:pauseButto
   paused = !paused;
 } //_CODE_:pauseButton:362249:
 
+public void changeRunwayLength(GSlider source, GEvent event) { //_CODE_:runWayLength:887479:
+  if (trackedObjects.get(trackedObjects.size() - 1) instanceof Runway){
+    ((Runway) trackedObjects.get(trackedObjects.size() - 1)).updateRunway(runWayLength.getValueF());
+  }
+  else 
+    return;
+  
+} //_CODE_:runWayLength:887479:
+
 
 
 // Create all the GUI controls. 
@@ -135,13 +148,13 @@ public void createGUI(){
   environmentTab.setText("Environment");
   environmentTab.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   environmentTab.setOpaque(true);
-  Weather = new GDropList(AirTrack_Controls, 136, 100, 116, 72, 3, 10);
+  Weather = new GDropList(AirTrack_Controls, 137, 101, 124, 84, 3, 10);
   Weather.setItems(loadStrings("list_768088"), 0);
   Weather.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   Weather.addEventHandler(this, "weatherPicked");
-  Wind_Speed = new GSlider(AirTrack_Controls, 129, 138, 120, 44, 10.0);
+  Wind_Speed = new GSlider(AirTrack_Controls, 129, 138, 120, 45, 10.0);
   Wind_Speed.setShowLimits(true);
-  Wind_Speed.setLimits(1.0, 0.0, 10.0);
+  Wind_Speed.setLimits(1.0, 0.0, 5.0);
   Wind_Speed.setNbrTicks(9);
   Wind_Speed.setShowTicks(true);
   Wind_Speed.setNumberFormat(G4P.DECIMAL, 1);
@@ -197,10 +210,9 @@ public void createGUI(){
   rotationLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   rotationLabel.setText("Rotation");
   rotationLabel.setOpaque(false);
-  rotationSlider = new GSlider(AirTrack_Controls, 128, 138, 121, 44, 10.0);
+  rotationSlider = new GSlider(AirTrack_Controls, 129, 138, 121, 44, 10.0);
   rotationSlider.setLimits(0.0, 0.0, 3.0);
   rotationSlider.setNbrTicks(4);
-  rotationSlider.setStickToTicks(true);
   rotationSlider.setShowTicks(true);
   rotationSlider.setNumberFormat(G4P.DECIMAL, 2);
   rotationSlider.setOpaque(false);
@@ -261,11 +273,30 @@ public void createGUI(){
   PlaneInfo.setText("Flight Status:\n \nMax Passenegers:\n \nCurrent # Passengers:\n");
   PlaneInfo.setLocalColorScheme(GCScheme.RED_SCHEME);
   PlaneInfo.setOpaque(false);
-  CustomAirplaneInfoText = new GLabel(AirTrack_Controls, 98, 121, 185, 114);
+  CustomAirplaneInfoText = new GLabel(AirTrack_Controls, 104, 120, 185, 114);
   CustomAirplaneInfoText.setTextAlign(GAlign.RIGHT, GAlign.TOP);
   CustomAirplaneInfoText.setText("...");
   CustomAirplaneInfoText.setLocalColorScheme(GCScheme.RED_SCHEME);
   CustomAirplaneInfoText.setOpaque(false);
+  runWayLength = new GSlider(AirTrack_Controls, 128, 186, 120, 40, 10.0);
+  runWayLength.setLimits(200.0, 200.0, 700.0);
+  runWayLength.setShowTicks(true);
+  runWayLength.setNumberFormat(G4P.DECIMAL, 2);
+  runWayLength.setOpaque(false);
+  runWayLength.addEventHandler(this, "changeRunwayLength");
+  runwayLengthLabel = new GLabel(AirTrack_Controls, 15, 195, 102, 20);
+  runwayLengthLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  runwayLengthLabel.setText("Runway Length");
+  runwayLengthLabel.setOpaque(false);
+  DockInfo = new GLabel(AirTrack_Controls, 20, 120, 103, 20);
+  DockInfo.setText("People Waiting");
+  DockInfo.setLocalColorScheme(GCScheme.RED_SCHEME);
+  DockInfo.setOpaque(false);
+  DockCustomInfo = new GLabel(AirTrack_Controls, 181, 121, 80, 20);
+  DockCustomInfo.setTextAlign(GAlign.RIGHT, GAlign.MIDDLE);
+  DockCustomInfo.setText("      ");
+  DockCustomInfo.setLocalColorScheme(GCScheme.RED_SCHEME);
+  DockCustomInfo.setOpaque(false);
   AirTrack_Controls.loop();
 }
 
@@ -299,3 +330,7 @@ GCheckbox showTimeCheckBox;
 GButton pauseButton; 
 GLabel PlaneInfo; 
 GLabel CustomAirplaneInfoText; 
+GSlider runWayLength; 
+GLabel runwayLengthLabel; 
+GLabel DockInfo; 
+GLabel DockCustomInfo; 
