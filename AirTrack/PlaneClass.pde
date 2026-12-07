@@ -8,6 +8,7 @@ class Plane extends ObjectClass {
     int maxPassengers = 300;
     float turnRate = 0;
     PVector target = null;
+    PVector End = null;
     
     Plane(float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name) {
         super(centerX, centerY, name);
@@ -38,9 +39,16 @@ class Plane extends ObjectClass {
         
         if (dist(Position.x, Position.y, target.x, target.y) <= max(speed, 1)){
           Position.set(target.x, target.y);
+          
+          if (End != null){
+            target = End;
+            End = null;
+            return;
+          }
+          
           speed = 0;
           target = null;
-          this.visible = false;
+          visible = false;
           return;
         }
         
@@ -50,17 +58,18 @@ class Plane extends ObjectClass {
         return;
       }
       
-
+        turnRate *= 0.99;
         rotation += turnRate;
         // move forward along the heading for now
-        float actualSpeed = this.speed - windSpeed*0.2;    //makes windspeed affect plane movement a bit
+        float actualSpeed = max(this.speed*0.5, this.speed - windSpeed*0.2);    //makes windspeed affect plane movement a bit
         Position.x += cos(rotation) * actualSpeed;
         Position.y += sin(rotation) * actualSpeed;
     }
    
     
     void land(Runway r){
-      target = r.Position;
+      target = r.getAbsolutePosition(0, r.runwayLength / 2);
+      End = r.getAbsolutePosition(0, -r.runwayLength / 2);
     }
     
 

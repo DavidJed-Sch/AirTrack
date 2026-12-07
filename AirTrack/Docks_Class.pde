@@ -1,6 +1,10 @@
 class Dock extends ObjectClass {
   
    //FIELDS 
+  int peopleWaiting = 0;
+  int capactiy = 400;
+  Plane dockedPlane = null;
+  PVector gatePoint;
   
   //CONSTRUCTOR
   Dock (float centerX, float centerY,String name) {   
