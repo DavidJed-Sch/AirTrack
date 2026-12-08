@@ -46,5 +46,22 @@ class Runway extends ObjectClass {
   }//end of method 
   
   
+  JSONObject toJSON() {
+    JSONObject j = super.toJSON();
+    j.setFloat("runwayWidth", runwayWidth);
+    j.setFloat("runwayLength", runwayLength);
 
+    j.setFloat("startPointX", startPoint.x);
+    j.setFloat("startPointY", startPoint.y);
+    j.setFloat("endPointX", endPoint.x);
+    j.setFloat("endPointY", endPoint.y);
+
+    //j.setInt("targetID", target == null ? -1 : target.ID); // if we used runway as a reference so when we move planes adjust?
+    return j;
+  }
+
+  void applyState(JSONObject j) {
+    super.applyState(j);
+    return; // nothing else to do here
+  }
 }//end of class
