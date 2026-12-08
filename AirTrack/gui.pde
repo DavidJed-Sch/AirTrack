@@ -62,8 +62,6 @@ public void emergencySelected(GDropList source, GEvent event) { //_CODE_:Emergen
   
   else 
     drawAnimal = false;
-      
-  println("Emergency - GDropList >> GEvent." + event + " @ " + millis());
 } //_CODE_:Emergency:413760:
 
 public void environmentTabClicked(GButton source, GEvent event) { //_CODE_:button1:500464:
@@ -145,13 +143,17 @@ public void userAirportNamed(GTextField source, GEvent event) { //_CODE_:userAir
   userAirport.name = userAirportName.getText();
 } //_CODE_:userAirportName:483600:
 
-public void savedLoaded(GButton source, GEvent event) { //_CODE_:saveLoadButton:751649:
+public void saveButtonClicked(GButton source, GEvent event) { //_CODE_:saveButton:751649:
   println("saveLoadButton - GButton >> GEvent." + event + " @ " + millis());
-} //_CODE_:saveLoadButton:751649:
+} //_CODE_:saveButton:751649:
 
 public void demoButtonClicked(GButton source, GEvent event) { //_CODE_:demoButton:419619:
   println("demoButton - GButton >> GEvent." + event + " @ " + millis());
 } //_CODE_:demoButton:419619:
+
+public void loadButtonClicked(GButton source, GEvent event) { //_CODE_:loadButton:343771:
+  println("loadButton - GButton >> GEvent." + event + " @ " + millis());
+} //_CODE_:loadButton:343771:
 
 
 
@@ -280,14 +282,14 @@ public void createGUI(){
   interactiveRotation.setLocalColorScheme(GCScheme.RED_SCHEME);
   interactiveRotation.setOpaque(false);
   interactiveRotation.addEventHandler(this, "interactiveRotation_change");
-  showTimeCheckBox = new GCheckbox(AirTrack_Controls, 11, 270, 92, 20);
+  showTimeCheckBox = new GCheckbox(AirTrack_Controls, 11, 270, 54, 20);
   showTimeCheckBox.setIconAlign(GAlign.LEFT, GAlign.MIDDLE);
-  showTimeCheckBox.setText("Show Time");
+  showTimeCheckBox.setText("Time");
   showTimeCheckBox.setLocalColorScheme(GCScheme.CYAN_SCHEME);
   showTimeCheckBox.setOpaque(true);
   showTimeCheckBox.addEventHandler(this, "TimeCheckboxClicked");
   showTimeCheckBox.setSelected(true);
-  pauseButton = new GButton(AirTrack_Controls, 114, 271, 80, 20);
+  pauseButton = new GButton(AirTrack_Controls, 84, 271, 57, 20);
   pauseButton.setText("pause");
   pauseButton.setLocalColorScheme(GCScheme.CYAN_SCHEME);
   pauseButton.addEventHandler(this, "simulationPaused");
@@ -328,14 +330,19 @@ public void createGUI(){
   userAirportName.setPromptText("Your Airport Name");
   userAirportName.setOpaque(true);
   userAirportName.addEventHandler(this, "userAirportNamed");
-  saveLoadButton = new GButton(AirTrack_Controls, 209, 271, 74, 20);
-  saveLoadButton.setText("save/load");
-  saveLoadButton.setLocalColorScheme(GCScheme.CYAN_SCHEME);
-  saveLoadButton.addEventHandler(this, "savedLoaded");
+  saveButton = new GButton(AirTrack_Controls, 162, 270, 52, 20);
+  saveButton.setTextAlign(GAlign.CENTER, GAlign.CENTER);
+  saveButton.setText("save");
+  saveButton.setLocalColorScheme(GCScheme.CYAN_SCHEME);
+  saveButton.addEventHandler(this, "saveButtonClicked");
   demoButton = new GButton(AirTrack_Controls, 28, 152, 80, 30);
   demoButton.setText("Demo");
   demoButton.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
   demoButton.addEventHandler(this, "demoButtonClicked");
+  loadButton = new GButton(AirTrack_Controls, 233, 270, 50, 20);
+  loadButton.setText("load");
+  loadButton.setLocalColorScheme(GCScheme.CYAN_SCHEME);
+  loadButton.addEventHandler(this, "loadButtonClicked");
   AirTrack_Controls.loop();
 }
 
@@ -375,5 +382,6 @@ GLabel DockInfo;
 GLabel DockCustomInfo; 
 GLabel UserAirportNameLabel; 
 GTextField userAirportName; 
-GButton saveLoadButton; 
+GButton saveButton; 
 GButton demoButton; 
+GButton loadButton; 
