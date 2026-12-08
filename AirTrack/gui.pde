@@ -88,7 +88,8 @@ public void changeRotation(GSlider source, GEvent event) { //_CODE_:rotationSlid
 } //_CODE_:rotationSlider:632705:
 
 public void changeInfluxPeople(GSlider source, GEvent event) { //_CODE_:influxPeopleSlider:373112:
-  println("influxPeopleSlider - GSlider >> GEvent." + event + " @ " + millis());
+  println(influxPeopleSlider.getValueI());
+  
 } //_CODE_:influxPeopleSlider:373112:
 
 public void interactiveRotation_change(GSlider source, GEvent event) { //_CODE_:interactiveRotation:283034:
@@ -148,7 +149,7 @@ public void createGUI(){
   environmentTab.setText("Environment");
   environmentTab.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   environmentTab.setOpaque(true);
-  Weather = new GDropList(AirTrack_Controls, 137, 101, 124, 84, 3, 10);
+  Weather = new GDropList(AirTrack_Controls, 141, 105, 108, 84, 3, 10);
   Weather.setItems(loadStrings("list_768088"), 0);
   Weather.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   Weather.addEventHandler(this, "weatherPicked");
@@ -161,7 +162,7 @@ public void createGUI(){
   Wind_Speed.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   Wind_Speed.setOpaque(false);
   Wind_Speed.addEventHandler(this, "windSpeedChange");
-  Emergency = new GDropList(AirTrack_Controls, 139, 206, 119, 120, 3, 10);
+  Emergency = new GDropList(AirTrack_Controls, 129, 206, 119, 120, 3, 10);
   Emergency.setItems(loadStrings("list_413760"), 0);
   Emergency.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   Emergency.addEventHandler(this, "emergencySelected");
@@ -195,7 +196,7 @@ public void createGUI(){
   PlaceObjectsLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   PlaceObjectsLabel.setText("Place Object");
   PlaceObjectsLabel.setOpaque(false);
-  placeObjectChooser = new GDropList(AirTrack_Controls, 137, 101, 111, 80, 3, 10);
+  placeObjectChooser = new GDropList(AirTrack_Controls, 140, 105, 111, 80, 3, 10);
   placeObjectChooser.setItems(loadStrings("list_620167"), 0);
   placeObjectChooser.addEventHandler(this, "placeObjects");
   designTabLabel = new GLabel(AirTrack_Controls, 0, 40, 300, 36);
@@ -228,7 +229,7 @@ public void createGUI(){
   influxPeopleLabel.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
   influxPeopleLabel.setOpaque(false);
   influxPeopleSlider = new GSlider(AirTrack_Controls, 141, 92, 100, 40, 10.0);
-  influxPeopleSlider.setLimits(1.0, 0.0, 10.0);
+  influxPeopleSlider.setLimits(100.0, 100.0, 700.0);
   influxPeopleSlider.setNumberFormat(G4P.DECIMAL, 2);
   influxPeopleSlider.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
   influxPeopleSlider.setOpaque(false);

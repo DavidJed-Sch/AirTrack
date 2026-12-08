@@ -6,6 +6,7 @@ class Plane extends ObjectClass {
     float speed; // pixels per frame
     int passengersonBoard = 0;
     int maxPassengers = 300;
+    String status; //"docking", "boarding" etc
     float turnRate = 0;
     PVector target = null;
     PVector End = null;

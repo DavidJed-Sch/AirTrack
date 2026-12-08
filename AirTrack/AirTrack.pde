@@ -19,7 +19,7 @@ boolean paused = false;
 int screen = 0;
 boolean placingObject = false;
 String selectedObject;
-
+int dockCount = 1;
 int lastSpawn = 0; 
 float spawnSeconds = 3;
 
@@ -29,7 +29,7 @@ int dayCount = 1;
 
 ObjectClass test;
 Runway testRunway;
-Airport testairport;
+Airport userAirport;
 int x_t = 0;
 
 
@@ -70,7 +70,7 @@ void setup() {
     
     
 
-    testairport = new Airport ("test"); // only takes a name
+    userAirport = new Airport ("test"); // only takes a name
     test.debug();
     
 }
@@ -124,7 +124,7 @@ void draw() {
       test.draw();
       
       testRunway.draw();
-      testairport.draw();
+      userAirport.draw();
 
 
       for (ObjectClass obj : Objects) {

@@ -198,24 +198,27 @@
       }
     
     else if (selectedObject.equals("Dock")) {
-       Dock userDock = new Dock (x, y, "UserDock" + IDCount);  
+       Dock userDock = new Dock (x, y, "UserDock" + dockCount);  
        Objects.add(userDock);
+       userAirport.allDocks.add(userDock);
+       dockCount += 1;
      }
 
     placingObject = false;
     return;
   }  
  }
-  
-  
-  
-  
-  
-  void updateSpeed() {
-   if (windSpeed > 2) {
-       
-     
-   }
-    
+ 
+   //FIXXX THISSSS!!!
+  //THIS WILL MAKE PEOPLE MOVE FROM A DOCK TO A PLANE!!!
+  void dockToPlane (Plane p, Dock d) {
+    if (p.status.equals("docking")) {
+      if (p.maxPassengers > d.dockPeople)
+        p.passengersonBoard = d.dockPeople;
+    }
+      else {
+        p.passengersonBoard = d.dockPeople - p.maxPassengers;
+      } 
   }
+
     
