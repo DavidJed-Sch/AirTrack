@@ -54,6 +54,15 @@ public void windSpeedChange(GSlider source, GEvent event) { //_CODE_:Wind_Speed:
 } //_CODE_:Wind_Speed:206192:
 
 public void emergencySelected(GDropList source, GEvent event) { //_CODE_:Emergency:413760:
+  String thisEmergency = Emergency.getSelectedText();
+  
+  if (thisEmergency.equals("Animal")) {
+    drawAnimal = true;     
+  }
+  
+  else 
+    drawAnimal = false;
+      
   println("Emergency - GDropList >> GEvent." + event + " @ " + millis());
 } //_CODE_:Emergency:413760:
 

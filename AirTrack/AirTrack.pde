@@ -29,7 +29,9 @@ int newPassengerTimeInterval = 3000; //new passengers will "arrive" every 2 seco
 float timeOfDay = 0;
 float daySeconds = 60;
 int dayCount = 1;
+boolean drawAnimal = false;
 
+Animal animal;
 ObjectClass test;
 Runway testRunway;
 Airport userAirport;
@@ -46,6 +48,8 @@ void setup() {
     
     CurrWeather.snowvals();
     CurrWeather.rainvals();
+    
+    animal = new Animal (width/2, height/2);
     
     test = new ObjectClass(100, 100, "Test", new DrawPos[] { // float centerX, float centerY, String objectName, DrawPos[] coordinates
         new DrawPos("point", new PVector(0, 0)),
@@ -174,4 +178,10 @@ void draw() {
     CurrWeather.snow();
     CurrWeather.rain();
     CurrWeather.storm();
+    
+    if (drawAnimal){
+      animal.drawAnimal();
+      animal.move();
+      animal.checkBoundaries();
+    } 
 }
