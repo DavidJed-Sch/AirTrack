@@ -192,7 +192,7 @@
    
    
   void updatePosition() {
-   if (designTabLabel.isVisible()) {
+   if (designTabLabel.isVisible() & simulation.lastHighlightedObject != null) {
        simulation.lastHighlightedObject.Position.x = mouseX;
        simulation.lastHighlightedObject.Position.y = mouseY; 
    }    
@@ -204,12 +204,12 @@
     if (placingObject){
       if (selectedObject.equals("Runway")) {
         Runway userRunway = new Runway (x, y, 300, 0, "UserRunway " + IDCount);
-        Objects.add(userRunway);      
+        //Objects.add(userRunway); // REDUNDANT: CLASS ALREADY ADDS ITSELF TO THE LIST
       }
     
     else if (selectedObject.equals("Dock")) {
        Dock userDock = new Dock (x, y, "UserDock" + dockCount);  
-       Objects.add(userDock);
+       //Objects.add(userDock);
        userAirport.allDocks.add(userDock);
        dockCount += 1;
      }

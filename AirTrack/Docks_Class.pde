@@ -40,8 +40,8 @@ class Dock extends ObjectClass {
     j.setInt("peopleWaiting", peopleWaiting);
     j.setInt("capacity", capacity);
 
-    j.setFloat("gatePointX", gatePoint.x);
-    j.setFloat("gatePointY", gatePoint.y);
+    j.setFloat("gatePointX", gatePoint == null ? -1 : gatePoint.x);
+    j.setFloat("gatePointY", gatePoint == null ? -1 : gatePoint.y);
 
     j.setInt("dockedPlaneID", dockedPlane == null ? -1 : dockedPlane.ID); // for storing references
     return j;

@@ -59,7 +59,26 @@ class Airport extends ObjectClass {
       }
     }
   }
+  }
+
+  JSONObject toJSON() {
+    JSONObject j = super.toJSON();
+    JSONArray ids = new JSONArray();
+    for (ObjectClass obj : airComponents)
+      ids.append(obj.ID); // references -> IDs
+    j.setJSONArray("components", ids);
+    return j;
+  }
+
+  void resolveID(JSONObject j) {
+    airComponents.clear();
+    JSONArray ids = j.getJSONArray("components");
+    for (int i = 0; i < ids.size(); i++) {
+      ObjectClass obj = getObjectByID(ids.getInt(i));
+      if (obj != null)
+        airComponents.add(obj);
+    }
+  }
+
 }
-  
-  
-}//end of class
+//end of class

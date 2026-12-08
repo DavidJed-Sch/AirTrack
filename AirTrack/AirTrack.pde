@@ -66,9 +66,6 @@ void setup() {
 
     Plane plane2 = new Plane(100, 400, 20, 0.5, color(230), "Test Plane2"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
     
-    Objects.add(plane1);
-    Objects.add(plane2);
-    
     plane1.land(testRunway);
     plane2.land(testRunway);
     
@@ -85,7 +82,7 @@ void setup() {
     
     float[] turns = {0, 0, 0.01, -0.01}; //4 possible turn rates, 0 is straight, positive curves clockwise, negative curves counterclockwise
     p.turnRate = turns[int(random(turns.length))]; //picks on value form the list at random and makes plane turn in that direction
-    Objects.add(p);
+    //Objects.add(p);
     
   }
     

@@ -343,7 +343,7 @@ class ObjectClass {
     }
 
     void resolveID(JSONObject j) { // temp features. but would resolve ID mismatches.
-        println("BUG: All object classes should have this initialized!!");
-        println("Object name: " + this.objectName);
+        //println("BUG: All object classes should have this initialized!!");
+        //println("Object name: " + this.objectName);
     }
 }

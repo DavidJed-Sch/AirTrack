@@ -70,7 +70,8 @@ class Animal extends ObjectClass {
   }
 
   void applyState(JSONObject j) {
-  return;
+    super.applyState(j);
+    return;
   }
   
 }//end of class

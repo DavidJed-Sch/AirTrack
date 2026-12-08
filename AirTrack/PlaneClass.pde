@@ -10,12 +10,14 @@ class Plane extends ObjectClass {
     float turnRate = 0;
     PVector target = null;
     PVector End = null;
+    color bodyColor;
     
     Plane(float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name) {
         super(centerX, centerY, name);
         this.rotation = radians(headingDeg);
         this.speed = speed;
         this.passengersonBoard = (int) round(random(this.maxPassengers));
+        this.bodyColor = bodyColor;
 
         // Color difference
         color wingColor = color(red(bodyColor) * 0.75, green(bodyColor) * 0.75, blue(bodyColor) * 0.75);
@@ -81,10 +83,13 @@ class Plane extends ObjectClass {
         j.setInt("maxPassengers", maxPassengers);
         j.setFloat("turnRate", turnRate);
 
+        // future: add coloring
+        j.setInt("bodyColor", this.bodyColor);
+
         j.setFloat("targetX", target == null ? -1 : target.x); // target should never be -1. but there could be a case where it is? super unlikely
         j.setFloat("targetY", target == null ? -1 : target.y);
-        j.setFloat("endX", target == null ? -1 : End.x);
-        j.setFloat("endY", target == null ? -1 : End.y);
+        j.setFloat("endX", End == null ? -1 : End.x);
+        j.setFloat("endY", End == null ? -1 : End.y);
         //j.setInt("targetID", target == null ? -1 : target.ID); // if we used runway as a reference so when we move planes adjust?
         return j;
     }
@@ -94,6 +99,11 @@ class Plane extends ObjectClass {
       passengersonBoard = j.getInt("passengers");
       maxPassengers = j.getInt("maxPassengers");
       turnRate = j.getFloat("turnRate");
-      
+
+      // update target position
+      float tx = j.getFloat("targetX"), ty = j.getFloat("targetY");
+      target = (tx == -1 && ty == -1) ? null : new PVector(tx, ty);
+      float ex = j.getFloat("endX"), ey = j.getFloat("endY");
+      End = (ex == -1 && ey == -1) ? null : new PVector(ex, ey);
     }
 }

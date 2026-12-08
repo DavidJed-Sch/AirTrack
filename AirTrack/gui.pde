@@ -128,7 +128,7 @@ public void simulationPaused(GButton source, GEvent event) { //_CODE_:pauseButto
   }
   
   paused = !paused;
-  saveAirport("Test123");
+  
 } //_CODE_:pauseButton:362249:
 
 public void changeRunwayLength(GSlider source, GEvent event) { //_CODE_:runWayLength:887479:
@@ -146,6 +146,7 @@ public void userAirportNamed(GTextField source, GEvent event) { //_CODE_:userAir
 
 public void saveButtonClicked(GButton source, GEvent event) { //_CODE_:saveButton:751649:
   println("saveLoadButton - GButton >> GEvent." + event + " @ " + millis());
+  saveAirport("Test123");
 } //_CODE_:saveLoadButton:751649:
 
 public void demoButtonClicked(GButton source, GEvent event) { //_CODE_:demoButton:419619:
@@ -154,6 +155,7 @@ public void demoButtonClicked(GButton source, GEvent event) { //_CODE_:demoButto
 
 public void loadButtonClicked(GButton source, GEvent event) { //_CODE_:loadButton:343771:
   println("loadButton - GButton >> GEvent." + event + " @ " + millis());
+  loadAirport("Test123");
 } //_CODE_:loadButton:343771:
 
 

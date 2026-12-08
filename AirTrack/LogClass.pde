@@ -1,6 +1,3 @@
-// I really dont want to do this; however I need these fields for PICKLING the data!
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
 
 // encapsulates features needed for logging statistics and writing data for our program
 class Log {
@@ -55,7 +52,7 @@ ObjectClass createFromJSON(JSONObject j) {
         case "Plane":
             return new Plane(x, y, 0, j.getFloat("speed"), j.getInt("bodyColor"), name);
         case "Runway":
-            return new Runway(x, y, j.getFloat("length"), j.getFloat("rotation"), name);
+            return new Runway(x, y, j.getFloat("runwayLength"), j.getFloat("rotation"), name);
         case "Dock":
             return new Dock(x, y, name);
         case "Airport":
@@ -105,7 +102,11 @@ void loadAirport(String saveFileName) {
     for (int i = 0; i < arr.size(); i++) {
         JSONObject j = arr.getJSONObject(i);
         if (j.getString("type").equals("World")) continue;
-        getObjectByID(j.getInt("id")).resolveID(j);
+        try {
+            getObjectByID(j.getInt("id")).resolveID(j); // can return null...
+        } catch (Exception e) {
+            println("non-fatal ERR: Could not find any object for ID: " + j.getInt("id"));
+        }
     }
 
     if (world != null) {
