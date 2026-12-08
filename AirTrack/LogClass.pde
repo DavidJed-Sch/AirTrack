@@ -43,3 +43,79 @@ void saveAirport(String saveFileName) {
     saveJSONArray(arr, "saves/"+saveFileName+".json");
     println("Saved " + Objects.size() + " objects to saves/" + saveFileName + ".json");
 }
+
+// needs to load the object
+ObjectClass createFromJSON(JSONObject j) {
+    float x = j.getFloat("x");
+    float y = j.getFloat("y");
+    String name = j.getString("name");
+    String type = j.getString("type");
+
+    switch (type) {
+        case "Plane":
+            return new Plane(x, y, 0, j.getFloat("speed"), j.getInt("bodyColor"), name);
+        case "Runway":
+            return new Runway(x, y, j.getFloat("length"), j.getFloat("rotation"), name);
+        case "Dock":
+            return new Dock(x, y, name);
+        case "Airport":
+            return new Airport(name);
+        case "Animal":
+            return new Animal(x, y);
+        default:
+            if (!type.equals("ObjectClass"))
+                println("Unknown type '" + type + "' in save file, loading as plain ObjectClass");
+            return new ObjectClass(x, y, name);
+    }
+}
+
+
+void loadAirport(String saveFileName) {
+    String path = "saves/"+saveFileName+".json";
+    JSONArray arr;
+
+    try {
+        arr = loadJSONArray(path);
+    } catch (Exception e){
+        println(" Cannot load the path: " + saveFileName + ". Does not exist");
+        println(e);
+        return;
+    }
+    Objects.clear();
+    simulation.lastHighlightedObject = null; // remove all old objects
+    trackedObjects.clear();
+
+    JSONObject world = null;
+    int maxID = 0;
+
+    // pass 1: create objects + plain values
+    for (int i = 0; i < arr.size(); i++) {
+        JSONObject j = arr.getJSONObject(i);
+        if (j.getString("type").equals("World")) {
+            world = j;
+            continue;
+        }
+        ObjectClass obj = createFromJSON(j);
+        obj.applyState(j); // override the ids
+        maxID = max(maxID, obj.ID);
+    }
+    IDCount = maxID; // new objects continue after the highest saved ID
+
+    // pass 2: get real objects from stored iD
+    for (int i = 0; i < arr.size(); i++) {
+        JSONObject j = arr.getJSONObject(i);
+        if (j.getString("type").equals("World")) continue;
+        getObjectByID(j.getInt("id")).resolveID(j);
+    }
+
+    if (world != null) {
+        timeOfDay = world.getFloat("timeOfDay");
+        dayCount = world.getInt("dayCount");
+        CurrWeather.condition = world.getString("weather");
+        windSpeed = world.getFloat("windSpeed");
+        Wind_Speed.setValue(windSpeed);
+    }
+
+    println("Debug: Loaded " + Objects.size() + " objects from saves/" + saveFileName + ".json");
+}
+

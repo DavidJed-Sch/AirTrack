@@ -310,4 +310,40 @@ class ObjectClass {
         rotation = j.getFloat("rotation");
         visible = j.getBoolean("visible");
     }
+
+    void applyState(JSONObject j) {
+        ID = j.getInt("id");
+        Position.set(j.getFloat("x"), j.getFloat("y"));
+        rotation = j.getFloat("rotation");
+        visible = j.getBoolean("visible");
+
+        if (j.hasKey("parts")) { // render shapes 
+            parts = new ArrayList<ShapePart>();
+
+            JSONArray partsJ = j.getJSONArray("parts");
+
+            for (int i = 0; i < partsJ.size(); i++) { // if custom made. (ShapePart)
+                JSONObject pj = partsJ.getJSONObject(i);
+                JSONArray pts = pj.getJSONArray("points");
+                DrawPos[] points = new DrawPos[pts.size()];
+
+                for (int k = 0; k < pts.size(); k++) { // DrawType
+                    JSONObject dp = pts.getJSONObject(k);
+                    points[k] = new DrawPos(dp.getString("drawType"), new PVector(dp.getFloat("x"), dp.getFloat("y")));
+                }
+
+                ShapePart part = addShape(points, pj.getInt("fill"));
+
+
+                if (pj.getBoolean("hasStroke"))
+                    part.outline(pj.getInt("strokeColor"), pj.getFloat("strokeW"));
+
+            }
+        }
+    }
+
+    void resolveID(JSONObject j) { // temp features. but would resolve ID mismatches.
+        println("BUG: All object classes should have this initialized!!");
+        println("Object name: " + this.objectName);
+    }
 }

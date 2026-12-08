@@ -1,4 +1,4 @@
-class Animal {
+class Animal extends ObjectClass {
   
   //FIELDS
   PVector position, velocity; 
@@ -7,6 +7,8 @@ class Animal {
   
   //CONSTRUCTOR 
   Animal (float x, float y) {
+    super(x, y, "AnimalObject");
+
     this.name = "animal";
     this.position = new PVector (x, y);
     this.velocity = new PVector (random(-3,3), random(-3,3));
@@ -51,6 +53,24 @@ class Animal {
   //after around 1-2 minute the animal will jsut dissappear(?)
   //no planes move while an animal is on site!
   
+  JSONObject toJSON() {
+    JSONObject j = super.toJSON();
 
+    j.setString("name", name);
+    j.setFloat("speed", speed);
+    j.setFloat("jumpiness", jumpiness);
+
+    j.setFloat("positionX", position.x);
+    j.setFloat("positionY", position.y);
+
+    j.setFloat("velocityX", velocity.x);
+    j.setFloat("velocityY", velocity.y);
+
+    return j;
+  }
+
+  void applyState(JSONObject j) {
+  return;
+  }
   
 }//end of class

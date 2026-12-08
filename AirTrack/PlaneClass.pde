@@ -73,5 +73,27 @@ class Plane extends ObjectClass {
       End = r.getAbsolutePosition(0, -r.runwayLength / 2);
     }
     
+    JSONObject toJSON() {
+        JSONObject j = super.toJSON();
+        j.setFloat("speed", speed);
+        j.setInt("passengers", passengersonBoard);
+        j.setInt("passengersonBoard", passengersonBoard);
+        j.setInt("maxPassengers", maxPassengers);
+        j.setFloat("turnRate", turnRate);
 
+        j.setFloat("targetX", target == null ? -1 : target.x); // target should never be -1. but there could be a case where it is? super unlikely
+        j.setFloat("targetY", target == null ? -1 : target.y);
+        j.setFloat("endX", target == null ? -1 : End.x);
+        j.setFloat("endY", target == null ? -1 : End.y);
+        //j.setInt("targetID", target == null ? -1 : target.ID); // if we used runway as a reference so when we move planes adjust?
+        return j;
+    }
+
+    void applyState(JSONObject j) { // update the variables that are randomly initialized
+      super.applyState(j);
+      passengersonBoard = j.getInt("passengers");
+      maxPassengers = j.getInt("maxPassengers");
+      turnRate = j.getFloat("turnRate");
+      
+    }
 }

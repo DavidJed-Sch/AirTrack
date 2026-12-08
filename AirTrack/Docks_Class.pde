@@ -35,7 +35,24 @@ class Dock extends ObjectClass {
       }
   }//end of method
   
-  
+  JSONObject toJSON() {
+    JSONObject j = super.toJSON();
+    j.setInt("peopleWaiting", peopleWaiting);
+    j.setInt("capacity", capacity);
+
+    j.setFloat("gatePointX", gatePoint.x);
+    j.setFloat("gatePointY", gatePoint.y);
+
+    j.setInt("dockedPlaneID", dockedPlane == null ? -1 : dockedPlane.ID); // for storing references
+    return j;
+  }
+
+  void applyState(JSONObject j) {
+    super.applyState(j);
+    int targetID = j.getInt("dockedPlaneID");
+    if (targetID != -1)
+      this.dockedPlane = (Plane) getObjectByID(targetID); // i hope this works..
+  }
   
   
 }//end of class
