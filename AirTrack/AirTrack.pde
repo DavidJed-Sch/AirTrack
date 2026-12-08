@@ -37,8 +37,6 @@ Runway testRunway;
 Airport userAirport;
 int x_t = 0;
 
-
-
 void setup() {
     size(1000, 600); //temp size
     createGUI();

@@ -20,7 +20,7 @@ class Animal extends ObjectClass {
   //METHODS 
   
   void drawAnimal() {
-    //eventually change this to an image
+    //eventually change this to an image of a HORSE!!
     noStroke();
     fill (255, 0, 0);
     square (this.position.x, this.position.y, 40);    
