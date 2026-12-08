@@ -130,6 +130,7 @@ public void simulationPaused(GButton source, GEvent event) { //_CODE_:pauseButto
   }
   
   paused = !paused;
+  saveAirport("Test123");
 } //_CODE_:pauseButton:362249:
 
 public void changeRunwayLength(GSlider source, GEvent event) { //_CODE_:runWayLength:887479:

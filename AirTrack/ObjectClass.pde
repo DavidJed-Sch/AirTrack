@@ -232,15 +232,12 @@ class ObjectClass {
         for (ShapePart shape : parts) {
 
             boolean isInsidePart = false; // might not be needed
-            
             DrawPos coord2DrawPos = shape.points[shape.points.length - 1]; // get last point in polygon (p2 = p1 - 1)
             PVector coord2 = getAbsolutePosition(coord2DrawPos.pos.x, coord2DrawPos.pos.y);
             
-            for (DrawPos coord1DrawPos : shape.points) { // TODO: Cleanup code for readability
+            for (DrawPos coord1DrawPos : shape.points) {
                 // find intersections within the y dimention.
-                PVector coord1 = getAbsolutePosition(coord1DrawPos.pos.x, coord1DrawPos.pos.y);
-                
-
+                PVector coord1 = getAbsolutePosition(coord1DrawPos.pos.x, coord1DrawPos.pos.y); // 
                 boolean crossesY = (coord1.y > yPos) != (coord2.y > yPos); // is point between 2 coordinates
 
                 if (crossesY) {
@@ -249,7 +246,6 @@ class ObjectClass {
                     if (intersectX > xPos)
                         isInsidePart = !isInsidePart;
                 }
-
                 coord2 = coord1;
 
             }
@@ -293,5 +289,25 @@ class ObjectClass {
         println("Object Name: " + objectName);
         println("Position: " + Position);
         println("Coordinates: " + parts.size());
+    }
+
+    // NOTE TO ANAUM, JASON: WHEN OVERRIDING THIS CLASS, MAKE 
+    JSONObject toJSON() { // using JSON to store data nicely cuz wdym theres so much data :SOB:
+        JSONObject j = new JSONObject();
+        j.setString("type", getClass().getSimpleName()); // "Plane", "Runway", etc...
+        j.setInt("id", ID); // cant store objects, so we store our OWN references of their ID
+        j.setString("name", objectName);
+        j.setFloat("x", Position.x);
+        j.setFloat("y", Position.y);
+        j.setFloat("rotation", rotation);
+        j.setBoolean("visible", visible);
+        return j;
+    }
+
+    void loadJSON(JSONObject j) {
+        ID = j.getInt("id");
+        Position.set(j.getFloat("x"), j.getFloat("y"));
+        rotation = j.getFloat("rotation");
+        visible = j.getBoolean("visible");
     }
 }
