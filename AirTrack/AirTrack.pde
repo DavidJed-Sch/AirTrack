@@ -100,6 +100,7 @@ void draw() {
       
     userAirport.passengerFlow();
     objectInteract();
+    lengthSliderVisibility();
     
     
     testRunway.draw();

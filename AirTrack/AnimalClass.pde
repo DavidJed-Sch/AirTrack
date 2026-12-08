@@ -11,9 +11,9 @@ class Animal extends ObjectClass {
 
     this.name = "animal";
     this.position = new PVector (x, y);
-    this.velocity = new PVector (random(-3,3), random(-3,3));
-    this.speed = random(10, 30);
-    this.jumpiness = 20;
+    this.velocity = new PVector (random(-2,2), random(-2,2));
+    this.speed = random(10, 20);
+    this.jumpiness = 30;
 
   }
   
@@ -40,18 +40,24 @@ class Animal extends ObjectClass {
     this.velocity = PVector.mult(unitVector, this.speed);
   }
   
-  void checkBoundaries() {
-    if (this.position.x > width+40 || this.position.x < 0-40)
-      drawAnimal = false;
-      
-    if (this.position.y > height+40 || this.position.y < 0-40)
-       drawAnimal = false;
-  }
   
-  //Anaum will do this!!!!! :)
-  //just basic animal movement 
-  //after around 1-2 minute the animal will jsut dissappear(?)
-  //no planes move while an animal is on site!
+  void checkBoundaries() {
+    if (this.position.x > width+40 || this.position.x < 0-40){
+      drawAnimal = false;
+      this.position.x = width/2;
+      this.position.y = height/2;
+    }
+      
+    else if (this.position.y > height+40 || this.position.y < 0-40){
+       drawAnimal = false;
+       this.position.x = width/2;
+       this.position.y = height/2;
+    }
+    
+        
+  if (!drawAnimal) 
+    Emergency.setSelected(0);
+  }
   
   JSONObject toJSON() {
     JSONObject j = super.toJSON();

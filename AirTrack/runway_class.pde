@@ -24,7 +24,7 @@ class Runway extends ObjectClass {
     addRect (0, this.runwayLength/2.75, 10, this.runwayLength/10, color(255));
   }
 
-  //METHODS <-- not sure we need any
+  //METHODS
   void updateRunway(float newLength) {
         
     this.runwayLength = newLength;

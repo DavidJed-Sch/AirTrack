@@ -35,7 +35,7 @@
     interactiveRotation.setVisible(false); 
     PlaneInfo.setVisible(false); 
     CustomAirplaneInfoText.setVisible(false);
-    runWayLength.setVisible(false);
+    LengthSlider.setVisible(false);
     runwayLengthLabel.setVisible(false);
     DockInfo.setVisible(false); 
     DockCustomInfo.setVisible(false); 
@@ -51,12 +51,12 @@
     designTabLabel.setVisible(true);
     rotationSlider.setVisible(true);
     rotationLabel.setVisible(true);
-    runWayLength.setVisible(true);
-    runwayLengthLabel.setVisible(true);
     UserAirportNameLabel.setVisible(true);
     userAirportName.setVisible(true);
     
     //false things
+    //LengthSlider.setVisible(false);
+    //runwayLengthLabel.setVisible(false);
     influxPeopleLabel.setVisible(false);
     Weather.setVisible(false);
     Wind_Speed.setVisible(false);
@@ -104,7 +104,7 @@
     interactiveRotation.setVisible(false); 
     PlaneInfo.setVisible(false); 
     CustomAirplaneInfoText.setVisible(false);
-    runWayLength.setVisible(false);
+    LengthSlider.setVisible(false);
     runwayLengthLabel.setVisible(false);
     DockInfo.setVisible(false); 
     DockCustomInfo.setVisible(false); 
@@ -137,7 +137,7 @@
     interactiveRotation.setVisible(false); 
     PlaneInfo.setVisible(false);   
     CustomAirplaneInfoText.setVisible(false);
-    runWayLength.setVisible(false);
+    LengthSlider.setVisible(false);
     runwayLengthLabel.setVisible(false);
     UserAirportNameLabel.setVisible(false);
     userAirportName.setVisible(false);
@@ -145,20 +145,43 @@
   }
   
   
+  //If object clicked in designer tab
+  void lengthSliderVisibility() {
+    if (designTabLabel.isVisible()) {
+    
+      if (simulation.lastHighlightedObject instanceof Runway || simulation.lastHighlightedObject instanceof Taxiway) {
+        LengthSlider.setVisible(true);
+        runwayLengthLabel.setVisible(true);   
+      }
+      
+      else {
+        LengthSlider.setVisible(false);
+        runwayLengthLabel.setVisible(false);  
+      }
+    }
+    
+    else {
+      LengthSlider.setVisible(false);
+      runwayLengthLabel.setVisible(false);  
+    }   
+  }//end of method 
+  
+  
     
   
-  //If an object is selected
+  //If an object is selected in Interactive tab
   void objectInteract() {
     
     if (interactiveLabel.isVisible()) {
     
-    if (simulation.lastHighlightedObject instanceof Runway) {
+    if (simulation.lastHighlightedObject instanceof Runway || simulation.lastHighlightedObject instanceof Taxiway) {
       interactiveRotations.setVisible(true);
       interactiveRotation.setVisible(true);
+
     }
     else {
       interactiveRotations.setVisible(false);
-      interactiveRotation.setVisible(false);      
+      interactiveRotation.setVisible(false); 
     }
     
     
@@ -175,7 +198,7 @@
    
     
     if (simulation.lastHighlightedObject instanceof Dock) {
-      Dock selectedDock = (Dock)(trackedObjects.get(trackedObjects.size() - 1));
+      Dock selectedDock = (Dock)(simulation.lastHighlightedObject);
       DockInfo.setVisible(true);
       DockCustomInfo.setText("" + selectedDock.peopleWaiting);  
       DockCustomInfo.setVisible(true);
@@ -204,15 +227,18 @@
     if (placingObject){
       if (selectedObject.equals("Runway")) {
         Runway userRunway = new Runway (x, y, 300, 0, "UserRunway " + IDCount);
-        //Objects.add(userRunway); // REDUNDANT: CLASS ALREADY ADDS ITSELF TO THE LIST
       }
     
-    else if (selectedObject.equals("Dock")) {
-       Dock userDock = new Dock (x, y, "UserDock" + dockCount);  
-       //Objects.add(userDock);
-       userAirport.allDocks.add(userDock);
-       dockCount += 1;
-     }
+      else if (selectedObject.equals("Taxiway")) {
+       Taxiway userTaxiway = new Taxiway (x, y, 200, 0, "UserTaxiway" + IDCount);      
+      }
+    
+      else if (selectedObject.equals("Dock")) {
+         Dock userDock = new Dock (x, y, "UserDock" + dockCount);  
+         //Objects.add(userDock);
+         userAirport.allDocks.add(userDock);
+         dockCount += 1;
+       }
 
     placingObject = false;
     return;
