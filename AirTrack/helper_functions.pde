@@ -10,7 +10,6 @@
    
   // interactive      ---- this will be done on the main screen
   
-
  
   void environmentScreen(){
     Weather.setVisible(true);
@@ -40,6 +39,9 @@
     runwayLengthLabel.setVisible(false);
     DockInfo.setVisible(false); 
     DockCustomInfo.setVisible(false); 
+    UserAirportNameLabel.setVisible(false);
+    userAirportName.setVisible(false);
+    demoButton.setVisible(false);
   }
   
   
@@ -51,6 +53,8 @@
     rotationLabel.setVisible(true);
     runWayLength.setVisible(true);
     runwayLengthLabel.setVisible(true);
+    UserAirportNameLabel.setVisible(true);
+    userAirportName.setVisible(true);
     
     //false things
     influxPeopleLabel.setVisible(false);
@@ -71,6 +75,7 @@
     CustomAirplaneInfoText.setVisible(false);
     DockInfo.setVisible(false); 
     DockCustomInfo.setVisible(false); 
+    demoButton.setVisible(false);
   }
   
   
@@ -78,6 +83,7 @@
     influxPeopleLabel.setVisible(true);
     economicsLabel.setVisible(true);
     influxPeopleSlider.setVisible(true);
+    demoButton.setVisible(true);
     
     //false stuff
     PlaceObjectsLabel.setVisible(false); 
@@ -102,6 +108,8 @@
     runwayLengthLabel.setVisible(false);
     DockInfo.setVisible(false); 
     DockCustomInfo.setVisible(false); 
+    UserAirportNameLabel.setVisible(false);
+    userAirportName.setVisible(false);
   }
   
   
@@ -131,12 +139,13 @@
     CustomAirplaneInfoText.setVisible(false);
     runWayLength.setVisible(false);
     runwayLengthLabel.setVisible(false);
+    UserAirportNameLabel.setVisible(false);
+    userAirportName.setVisible(false);
+    demoButton.setVisible(false);
   }
   
   
-  //Displaying the interactive info 
-  
-  
+    
   
   //If an object is selected
   void objectInteract() {
@@ -166,8 +175,9 @@
    
     
     if (simulation.lastHighlightedObject instanceof Dock) {
+      Dock selectedDock = (Dock)(trackedObjects.get(trackedObjects.size() - 1));
       DockInfo.setVisible(true);
-      DockCustomInfo.setText("" + int(random(100, 300)));   //JUST RANDOM SO CHANGE LATERRRRRRR
+      DockCustomInfo.setText("" + selectedDock.peopleWaiting);  
       DockCustomInfo.setVisible(true);
     }
     else {
@@ -209,16 +219,5 @@
   }  
  }
  
-   //FIXXX THISSSS!!!
-  //THIS WILL MAKE PEOPLE MOVE FROM A DOCK TO A PLANE!!!
-  void dockToPlane (Plane p, Dock d) {
-    if (p.status.equals("docking")) {
-      if (p.maxPassengers > d.dockPeople)
-        p.passengersonBoard = d.dockPeople;
-    }
-      else {
-        p.passengersonBoard = d.dockPeople - p.maxPassengers;
-      } 
-  }
 
     

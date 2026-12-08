@@ -22,7 +22,10 @@ String selectedObject;
 int dockCount = 1;
 int lastSpawn = 0; 
 float spawnSeconds = 3;
-
+int totalPassengers = 100;
+int passengersCreated = 0; 
+int prevPassengerBatch = 0;
+int newPassengerTimeInterval = 3000; //new passengers will "arrive" every 2 seconds
 float timeOfDay = 0;
 float daySeconds = 60;
 int dayCount = 1;
@@ -93,11 +96,14 @@ void draw() {
       if (timeOfDay >=24){
         timeOfDay = 0;
         dayCount += 1;
-      
       }
       
       
-      testRunway.draw();
+    userAirport.passengerFlow();
+    objectInteract();
+    
+    
+    testRunway.draw();
       
     if(frameCount - lastSpawn >= spawnSeconds * frameRate) {
       spawnDeparture();
@@ -169,25 +175,3 @@ void draw() {
     CurrWeather.rain();
     CurrWeather.storm();
 }
-
-
- 
-void mousePressed() {    // here temporarily just testing things...
-    float setPosX = mouseX;
-    float setPosY = mouseY;
-            
-    placeObject(setPosX, setPosY);
-    
-    trackedObjects = simulation.findObjectsInPoint(setPosX, setPosY);
-
-    if (trackedObjects != null && !trackedObjects.isEmpty()) {
-      simulation.selectObject(trackedObjects.get(trackedObjects.size() - 1));
-      simulation.lastHighlightedObject.debug();
-      objectInteract();
-    }   
-  }
-  
-  
-  void mouseDragged() {
-       updatePosition();     
-  }

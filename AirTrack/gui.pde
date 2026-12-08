@@ -42,7 +42,7 @@ public void weatherPicked(GDropList source, GEvent event) { //_CODE_:Weather:768
    
   else if (weatherType == 3){
     CurrWeather.condition = "snow";
-    BgColor = color (#8A8BD8);
+    BgColor = color (#1A6F42);
     Wind_Speed.setValue(4);
   }
   
@@ -88,6 +88,8 @@ public void changeRotation(GSlider source, GEvent event) { //_CODE_:rotationSlid
 } //_CODE_:rotationSlider:632705:
 
 public void changeInfluxPeople(GSlider source, GEvent event) { //_CODE_:influxPeopleSlider:373112:
+  totalPassengers = influxPeopleSlider.getValueI();
+  
   println(influxPeopleSlider.getValueI());
   
 } //_CODE_:influxPeopleSlider:373112:
@@ -108,7 +110,6 @@ public void TimeCheckboxClicked(GCheckbox source, GEvent event) { //_CODE_:showT
 public void simulationPaused(GButton source, GEvent event) { //_CODE_:pauseButton:362249:
   
   if (!paused) {
-    //noLoop();
     pauseButton.setText("unpause");
     pauseButton.setLocalColorScheme(6);
   }
@@ -131,6 +132,18 @@ public void changeRunwayLength(GSlider source, GEvent event) { //_CODE_:runWayLe
   
 } //_CODE_:runWayLength:887479:
 
+public void userAirportNamed(GTextField source, GEvent event) { //_CODE_:userAirportName:483600:
+  userAirport.name = userAirportName.getText();
+} //_CODE_:userAirportName:483600:
+
+public void savedLoaded(GButton source, GEvent event) { //_CODE_:saveLoadButton:751649:
+  println("saveLoadButton - GButton >> GEvent." + event + " @ " + millis());
+} //_CODE_:saveLoadButton:751649:
+
+public void demoButtonClicked(GButton source, GEvent event) { //_CODE_:demoButton:419619:
+  println("demoButton - GButton >> GEvent." + event + " @ " + millis());
+} //_CODE_:demoButton:419619:
+
 
 
 // Create all the GUI controls. 
@@ -149,7 +162,7 @@ public void createGUI(){
   environmentTab.setText("Environment");
   environmentTab.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   environmentTab.setOpaque(true);
-  Weather = new GDropList(AirTrack_Controls, 141, 105, 108, 84, 3, 10);
+  Weather = new GDropList(AirTrack_Controls, 137, 101, 124, 84, 3, 10);
   Weather.setItems(loadStrings("list_768088"), 0);
   Weather.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   Weather.addEventHandler(this, "weatherPicked");
@@ -162,7 +175,7 @@ public void createGUI(){
   Wind_Speed.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   Wind_Speed.setOpaque(false);
   Wind_Speed.addEventHandler(this, "windSpeedChange");
-  Emergency = new GDropList(AirTrack_Controls, 129, 206, 119, 120, 3, 10);
+  Emergency = new GDropList(AirTrack_Controls, 139, 206, 119, 120, 3, 10);
   Emergency.setItems(loadStrings("list_413760"), 0);
   Emergency.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   Emergency.addEventHandler(this, "emergencySelected");
@@ -196,7 +209,7 @@ public void createGUI(){
   PlaceObjectsLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   PlaceObjectsLabel.setText("Place Object");
   PlaceObjectsLabel.setOpaque(false);
-  placeObjectChooser = new GDropList(AirTrack_Controls, 140, 105, 111, 80, 3, 10);
+  placeObjectChooser = new GDropList(AirTrack_Controls, 137, 101, 111, 80, 3, 10);
   placeObjectChooser.setItems(loadStrings("list_620167"), 0);
   placeObjectChooser.addEventHandler(this, "placeObjects");
   designTabLabel = new GLabel(AirTrack_Controls, 0, 40, 300, 36);
@@ -229,7 +242,7 @@ public void createGUI(){
   influxPeopleLabel.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
   influxPeopleLabel.setOpaque(false);
   influxPeopleSlider = new GSlider(AirTrack_Controls, 141, 92, 100, 40, 10.0);
-  influxPeopleSlider.setLimits(100.0, 100.0, 700.0);
+  influxPeopleSlider.setLimits(1.0, 0.0, 10.0);
   influxPeopleSlider.setNumberFormat(G4P.DECIMAL, 2);
   influxPeopleSlider.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
   influxPeopleSlider.setOpaque(false);
@@ -258,14 +271,14 @@ public void createGUI(){
   interactiveRotation.setLocalColorScheme(GCScheme.RED_SCHEME);
   interactiveRotation.setOpaque(false);
   interactiveRotation.addEventHandler(this, "interactiveRotation_change");
-  showTimeCheckBox = new GCheckbox(AirTrack_Controls, 11, 268, 92, 20);
+  showTimeCheckBox = new GCheckbox(AirTrack_Controls, 11, 270, 92, 20);
   showTimeCheckBox.setIconAlign(GAlign.LEFT, GAlign.MIDDLE);
   showTimeCheckBox.setText("Show Time");
   showTimeCheckBox.setLocalColorScheme(GCScheme.CYAN_SCHEME);
   showTimeCheckBox.setOpaque(true);
   showTimeCheckBox.addEventHandler(this, "TimeCheckboxClicked");
   showTimeCheckBox.setSelected(true);
-  pauseButton = new GButton(AirTrack_Controls, 117, 268, 80, 20);
+  pauseButton = new GButton(AirTrack_Controls, 114, 271, 80, 20);
   pauseButton.setText("pause");
   pauseButton.setLocalColorScheme(GCScheme.CYAN_SCHEME);
   pauseButton.addEventHandler(this, "simulationPaused");
@@ -298,6 +311,22 @@ public void createGUI(){
   DockCustomInfo.setText("      ");
   DockCustomInfo.setLocalColorScheme(GCScheme.RED_SCHEME);
   DockCustomInfo.setOpaque(false);
+  UserAirportNameLabel = new GLabel(AirTrack_Controls, 21, 234, 80, 20);
+  UserAirportNameLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  UserAirportNameLabel.setText("Airport Name");
+  UserAirportNameLabel.setOpaque(false);
+  userAirportName = new GTextField(AirTrack_Controls, 127, 235, 121, 22, G4P.SCROLLBARS_NONE);
+  userAirportName.setPromptText("Your Airport Name");
+  userAirportName.setOpaque(true);
+  userAirportName.addEventHandler(this, "userAirportNamed");
+  saveLoadButton = new GButton(AirTrack_Controls, 209, 271, 74, 20);
+  saveLoadButton.setText("save/load");
+  saveLoadButton.setLocalColorScheme(GCScheme.CYAN_SCHEME);
+  saveLoadButton.addEventHandler(this, "savedLoaded");
+  demoButton = new GButton(AirTrack_Controls, 28, 152, 80, 30);
+  demoButton.setText("Demo");
+  demoButton.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
+  demoButton.addEventHandler(this, "demoButtonClicked");
   AirTrack_Controls.loop();
 }
 
@@ -335,3 +364,7 @@ GSlider runWayLength;
 GLabel runwayLengthLabel; 
 GLabel DockInfo; 
 GLabel DockCustomInfo; 
+GLabel UserAirportNameLabel; 
+GTextField userAirportName; 
+GButton saveLoadButton; 
+GButton demoButton; 
