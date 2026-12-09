@@ -44,12 +44,13 @@ void setup() {
     createGUI();
     println("Hello from AirTrack!!");
 
+    //Initializing values and screens
     designerScreen();
-    
     CurrWeather.snowvals();
     CurrWeather.rainvals();
-    
     animal = new Animal (width/2, height/2);
+    userAirport = new Airport ("UserAirport"); // only takes a name
+
     
     //test = new ObjectClass(100, 100, "Test", new DrawPos[] { // float centerX, float centerY, String objectName, DrawPos[] coordinates
     //    new DrawPos("point", new PVector(0, 0)),
@@ -71,11 +72,7 @@ void setup() {
     //plane1.land(testRunway);
     //plane2.land(testRunway);
     
-    
-    
-
-    userAirport = new Airport ("UserAirport"); // only takes a name
-    //test.debug();
+       //test.debug();
     
 }
   //void spawnDeparture(){
@@ -93,8 +90,9 @@ void setup() {
 void draw() {
     background(BgColor); //temp bg
     
+    //When the simulation is paused
     if (!paused) {
-      timeOfDay = timeOfDay + 24 / (daySeconds * frameRate);
+      timeOfDay = timeOfDay + 24 / (daySeconds * frameRate);   //stops the clock from updating
       if (timeOfDay >=24){
         timeOfDay = 0;
         dayCount += 1;
@@ -107,7 +105,9 @@ void draw() {
     
     
     //testRunway.draw();
-      
+    
+    
+    //generates new airplanes at regukar intervals
     if(frameCount - lastSpawn >= spawnSeconds * frameRate) {
       //spawnDeparture();
       if (StartSimulation)
@@ -115,11 +115,12 @@ void draw() {
       lastSpawn = frameCount;
       }
       
+      //update all object positions
       for (int i = Objects.size() -1; i >= 0; i--){
         ObjectClass obj = Objects.get(i);
         obj.update();        
 
-        
+        //if an object is off-screen delete it to reduce processing time
         if (obj.Position.x < 0 || obj.Position.x > 1000 || obj.Position.y <0 || obj.Position.y > 600) {
           Objects.remove(i);
         }
@@ -142,6 +143,7 @@ void draw() {
       fill(255);
       textSize(16);
       
+      //Updates clock
       int hours = int(timeOfDay);
       int minutes = int((timeOfDay - hours) * 60);
       
@@ -166,6 +168,7 @@ void draw() {
         text(shownHour + ":" + minuteText + " " + ampm, 10, 50);
       }
       
+     //draw an animal screen when needed 
      if (drawAnimal){
       animal.drawAnimal();
       animal.move();
@@ -173,7 +176,8 @@ void draw() {
     } 
       
     }
-      
+     
+     //only draw if the simulation is NOT paused
      for (ObjectClass obj : Objects) {
        obj.draw(); 
      }
@@ -185,6 +189,7 @@ void draw() {
     //}
     //printArray(trackedObjects);
     
+    //weather conditions
     CurrWeather.snow();
     CurrWeather.rain();
     CurrWeather.storm();
