@@ -10,7 +10,7 @@ PVector[] rainPos = new PVector [100];
 float[] rainSize = new float [100]; 
 float[] rainSpeed = new float [100];
 float windSpeed = 1;
-ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object information here..
+ArrayList<ObjectClass> Objects = new ArrayList<ObjectClass>(); // add object information here (VITAL TO KEEP)
 color BgColor = color(50, 150, 60);
 Renderer simulation = new Renderer(); // global rendering parameters
 ArrayList<ObjectClass> trackedObjects = new ArrayList<>();
@@ -73,10 +73,10 @@ void setup() {
     
 
     userAirport = new Airport ("test"); // only takes a name
-    test.debug();
+    //test.debug();
     
 }
-  void spawnDeparture(){
+  void spawnDeparture(){ // needs refactoring: should come from any runway?
     float heading = degrees(testRunway.rotation - HALF_PI) + random(-30, 30);
     Plane p = new Plane(testRunway.Position.x, testRunway.Position.y, heading, 2, color(230), "Departing");
     
@@ -103,8 +103,8 @@ void draw() {
     lengthSliderVisibility();
     
     
-    testRunway.draw();
-      
+    //testRunway.draw();
+  
     if(frameCount - lastSpawn >= spawnSeconds * frameRate) {
       spawnDeparture();
       lastSpawn = frameCount;
@@ -127,10 +127,10 @@ void draw() {
       x_t++;
       test.Position = new PVector(x_t, 100);
       test.rotation = (float) x_t/100;
-      test.draw();
+      //test.draw();
       
-      testRunway.draw();
-      userAirport.draw();
+      //testRunway.draw();
+      //userAirport.draw();
 
 
       for (ObjectClass obj : Objects) {
