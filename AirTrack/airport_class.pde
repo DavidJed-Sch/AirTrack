@@ -84,5 +84,27 @@ class Airport extends ObjectClass {
     }
   }
 
+  Dock getFreeDock() {
+    for (Dock d : allDocks){
+      if (d.dockedPlane == null)
+        return d;
+    }
+    return null;
+  }
+  Runway getFreeRunway() {
+    for (Runway r : allRunways){
+      if (r.occupiedBy == null)
+       return r; 
+      }
+    return null;
+  }
+  Taxiway getNearestTaxiway(PVector from) {
+    Taxiway best = null;
+    for (Taxiway t : allTaxiways) {
+      if (best == null || PVector.dist(from, t.startPoint) < PVector.dist(from, best.startPoint))
+        best = t;
+    }
+    return best;
+  }
 }
 //end of class

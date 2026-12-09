@@ -59,6 +59,8 @@ ObjectClass createFromJSON(JSONObject j) {
             return new Airport(name);
         case "Animal":
             return new Animal(x, y);
+        case "Taxiway":
+            return new Taxiway(x, y, j.getFloat("taxiwayLength"),  j.getFloat("rotation"), name);
         default:
             if (!type.equals("ObjectClass"))
                 println("Unknown type '" + type + "' in save file, loading as plain ObjectClass");

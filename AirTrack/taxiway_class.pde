@@ -47,6 +47,30 @@ class Taxiway extends ObjectClass {
     }
   }
   
+  JSONObject toJSON() {
+    JSONObject j = super.toJSON();
+    j.setFloat("taxiwayWidth", taxiwayWidth);
+    j.setFloat("taxiwayLength", taxiwayLength);
 
+    j.setFloat("startPointX", startPoint == null ? -1 : startPoint.x); // target should never be -1. but there could be a case where it is? super unlikely
+    j.setFloat("startPointY", startPoint == null ? -1 : startPoint.y);
+    j.setFloat("endPointX", endPoint == null ? -1 : endPoint.x);
+    j.setFloat("endPointY", endPoint == null ? -1 : endPoint.y);
+    //j.setInt("targetID", target == null ? -1 : target.ID); // if we used runway as a reference so when we move planes adjust?
+    return j;
+  }
+
+  void applyState(JSONObject j) { // update the variables that are randomly initialized
+    super.applyState(j);
+    //passengersonBoard = j.getInt("passengers");
+    //maxPassengers = j.getInt("maxPassengers");
+    //turnRate = j.getFloat("turnRate");
+
+    // update target position
+    float tx = j.getFloat("startPointX"), ty = j.getFloat("startPointY");
+    startPoint = (tx == -1 && ty == -1) ? null : new PVector(tx, ty);
+    float ex = j.getFloat("endPointX"), ey = j.getFloat("endPointY");
+    endPoint = (ex == -1 && ey == -1) ? null : new PVector(ex, ey);
+  }
   
 }//end of class

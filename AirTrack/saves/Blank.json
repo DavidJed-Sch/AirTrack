@@ -1,0 +1,34 @@
+[
+  {
+    "dayCount": 1,
+    "weather": "clear",
+    "type": "World",
+    "windSpeed": 1,
+    "timeOfDay": 1.8562068939208984
+  },
+  {
+    "visible": true,
+    "rotation": 0,
+    "velocityX": 1.7925751209259033,
+    "type": "Animal",
+    "velocityY": -0.13599205017089844,
+    "speed": 11.491962432861328,
+    "positionX": 500,
+    "positionY": 300,
+    "jumpiness": 30,
+    "name": "animal",
+    "x": 500,
+    "y": 300,
+    "id": 1
+  },
+  {
+    "components": [],
+    "visible": true,
+    "rotation": 0,
+    "name": "UserAirport",
+    "x": 500,
+    "y": 300,
+    "id": 2,
+    "type": "Airport"
+  }
+]

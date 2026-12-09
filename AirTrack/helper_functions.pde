@@ -282,9 +282,9 @@
  
   void spawnPlanes() {
    if (dockCount > 1 && StartSimulation) {
-     Plane userPlane = new Plane (0, 0, 0, 0.5, color(230), "Users Planes");
-     Objects.add(userPlane);     
-     userPlane.dock(userAirport.allDocks.get(0), userAirport.allTaxiways.get(0), userAirport.allRunways.get(0));
+     Plane userPlane = new Plane (0, 0, 0, 5, color(230), "Users Planes");
+     //Objects.add(userPlane);
+     userPlane.dock(userAirport.allDocks.get(0), userAirport.allTaxiways.get(0), userAirport.allRunways.get(0)); // index out of bounds
    } 
  }
 

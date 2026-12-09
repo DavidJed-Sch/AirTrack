@@ -4,6 +4,7 @@ class Runway extends ObjectClass {
   float runwayWidth;
   float runwayLength;
   PVector startPoint, endPoint; 
+  Plane occupiedBy = null; // so the runway cant be used..
   
   //CONSTRUCTOR
   Runway (float centerX, float centerY, float rLength, float rotation, String name) {

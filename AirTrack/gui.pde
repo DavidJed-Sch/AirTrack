@@ -156,6 +156,7 @@ public void saveButtonClicked(GButton source, GEvent event) { //_CODE_:saveButto
 
 public void demoButtonClicked(GButton source, GEvent event) { //_CODE_:demoButton:419619:
   println("demoButton - GButton >> GEvent." + event + " @ " + millis());
+  loadAirport("RegionalAirport");
 } //_CODE_:demoButton:419619:
 
 public void loadButtonClicked(GButton source, GEvent event) { //_CODE_:loadButton:343771:

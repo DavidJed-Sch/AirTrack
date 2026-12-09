@@ -153,6 +153,8 @@ class Plane extends ObjectClass {
       this.targetTaxiway = t;
       this.targetRunway = r;
 
+      d.dockedPlane = this;
+
       target = d.getAbsolutePosition(0, -100);
       End = null; //so that the airplane continues to taxiways and runways
     }
