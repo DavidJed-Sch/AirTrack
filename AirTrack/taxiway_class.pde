@@ -12,8 +12,7 @@ class Taxiway extends ObjectClass {
     this.taxiwayLength = rLength;
     this.taxiwayWidth = 80;      //set for right now, but can be made user-adjustable
     this.rotation = rotation;
-    this.startPoint = new PVector (centerX, centerY + this.taxiwayLength/2);
-    this.endPoint = new PVector (centerX, centerY - this.taxiwayLength/2);
+    updateTaxiwayEndpoints();
 
     addRect (0, 0, this.taxiwayWidth, this.taxiwayLength, color(100));
     addPolygon (color(255),  0,-22.5,  -15,-7.5,  -7.5,-7.5,  -7.5,22.5,  7.5,22.5,  7.5,-7.5,   15,-7.5); //arrow
@@ -23,29 +22,31 @@ class Taxiway extends ObjectClass {
   //METHODS
     void updateTaxiway(float newLength) {
         
-    this.taxiwayLength = newLength;
+      this.taxiwayLength = newLength;
 
-    this.startPoint = getAbsolutePosition(0, this.taxiwayLength/2);
-    this.endPoint = getAbsolutePosition(0, -this.taxiwayLength/2);
+      this.updateTaxiwayEndpoints();
+      parts = new ArrayList<ShapePart>();
 
-    parts = new ArrayList<ShapePart>();
-
-    
-    addRect (0, 0, this.taxiwayWidth, this.taxiwayLength, color(100));
-    addPolygon (color(255),  0,-22.5,  -15,-7.5,  -7.5,-7.5,  -7.5,22.5,  7.5,22.5,  7.5,-7.5,   15,-7.5); //arrow
-    
+      addRect (0, 0, this.taxiwayWidth, this.taxiwayLength, color(100));
+      addPolygon (color(255),  0,-22.5,  -15,-7.5,  -7.5,-7.5,  -7.5,22.5,  7.5,22.5,  7.5,-7.5,   15,-7.5); //arrow
   }//end of method 
   
   
+  //updates taxiway endpoints
+  void updateTaxiwayEndpoints() {
+    PVector newStart = getAbsolutePosition(0, taxiwayLength / 2);
+    PVector newEnd = getAbsolutePosition(0, -taxiwayLength / 2);
+
+    if (startPoint == null) {
+        startPoint = new PVector(newStart.x, newStart.y);
+        endPoint = new PVector(newEnd.x, newEnd.y);
+    }
+    else {
+        startPoint.set(newStart.x, newStart.y);
+        endPoint.set(newEnd.x, newEnd.y);
+    }
+  }
   
-  
-  
-  
-  
-  
-  
-  
-  
-  
+
   
 }//end of class

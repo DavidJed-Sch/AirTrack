@@ -11,14 +11,17 @@ class Plane extends ObjectClass {
     PVector target = null;
     PVector End = null;
     color bodyColor;
+    Dock targetDock;
+    Taxiway targetTaxiway;
+    Runway targetRunway;
     
     Plane(float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name) {
         super(centerX, centerY, name);
         this.rotation = radians(headingDeg);
         this.speed = speed;
-        this.passengersonBoard = (int) round(random(this.maxPassengers));
+        this.passengersonBoard = 0;
         this.bodyColor = bodyColor;
-
+        
         // Color difference
         color wingColor = color(red(bodyColor) * 0.75, green(bodyColor) * 0.75, blue(bodyColor) * 0.75);
 
@@ -36,43 +39,122 @@ class Plane extends ObjectClass {
         body.outline(color(0), 2); // black outline, 2px thick
     }
 
-    void update() { 
-      if (target != null) {
-        PVector dir = PVector.sub(target, Position);      //From plane to centre of runway     
-        
-        if (dist(Position.x, Position.y, target.x, target.y) <= max(speed, 1)){
-          Position.set(target.x, target.y);
-          
-          if (End != null){
-            target = End;
-            End = null;
+
+
+
+  void update() {
+
+    if (target != null) {
+
+        PVector dir = PVector.sub(target, Position);
+
+        if (dist(Position.x, Position.y, target.x, target.y) <= max(speed, 1)) {
+
+            Position.set(target.x, target.y);
+
+            // 1. PLANE REACHES DOCK
+            if ("Docking".equals(status)) {
+
+                if (targetDock != null) {
+                    targetDock.dockToPlane(this);
+                }
+
+                // Move to taxiway
+                if (targetTaxiway != null) {
+                    goOnTaxiway(targetTaxiway);
+                }
+
+                return;
+            }
+
+            // 2. PLANE REACHES TAXIWAY START
+            if ("Taxiing".equals(status) && End != null) {
+
+                target = End;
+                End = null;
+                return;
+            }
+
+            // 3. PLANE REACHES TAXIWAY END
+            if ("Taxiing".equals(status) && End == null) {
+
+                if (targetRunway != null) {
+                    enterRunway(targetRunway);
+                    return;
+                }
+            }
+
+            // 4. PLANE REACHES RUNWAY START
+            if ("Departing".equals(status) && End != null) {
+
+                target = End;
+                End = null;
+                return;
+            }
+
+            // 5. PLANE REACHES RUNWAY END
+            if ("Departing".equals(status) && End == null) {
+
+                status = "Flying";
+                target = null;
+                targetRunway = null;
+                return;
+            }
+
+            // 6. OTHER MOVEMENT
+            if (End != null) {
+                target = End;
+                End = null;
+                return;
+            }
+
+            target = null;
             return;
-          }
-          
-          speed = 0;
-          target = null;
-          visible = false;
-          return;
         }
-        
-        dir.setMag(speed); //set to speed
-        Position.add(dir); //move closer to the runway
-        rotation = dir.heading(); //plane still faces the right way
+
+        // Move towards target
+        dir.setMag(speed);
+        Position.add(dir);
+        rotation = dir.heading();
         return;
-      }
-      
-        turnRate *= 0.99;
-        rotation += turnRate;
-        // move forward along the heading for now
-        float actualSpeed = max(this.speed*0.5, this.speed - windSpeed*0.2);    //makes windspeed affect plane movement a bit
-        Position.x += cos(rotation) * actualSpeed;
-        Position.y += sin(rotation) * actualSpeed;
     }
+
+    // 7. NORMAL FLIGHT
+    turnRate *= 0.99;
+    rotation += turnRate;
+
+    float actualSpeed = max(this.speed * 0.5,
+                            this.speed - windSpeed * 0.2);
+
+    Position.x += cos(rotation) * actualSpeed;
+    Position.y += sin(rotation) * actualSpeed;
+  }
+
+
    
     
-    void land(Runway r){
-      target = r.getAbsolutePosition(0, r.runwayLength / 2);
-      End = r.getAbsolutePosition(0, -r.runwayLength / 2);
+    void enterRunway (Runway r){
+      this.status = "Departing";
+      target = r.startPoint; //r.getAbsolutePosition(0, r.runwayLength / 2);
+      End = r.endPoint; //r.getAbsolutePosition(0, -r.runwayLength / 2);
+    }
+    
+    
+    void goOnTaxiway (Taxiway t){
+      this.status = "Taxiing";
+      target = t.startPoint; //t.getAbsolutePosition(0, r.runwayLength / 2);
+      End = t.endPoint; //t.getAbsolutePosition(0, -r.runwayLength / 2);
+    }
+    
+    
+    void dock (Dock d, Taxiway t, Runway r) {
+      this.status = "Docking";
+      this.targetDock = d;
+      this.targetTaxiway = t;
+      this.targetRunway = r;
+
+      target = d.getAbsolutePosition(0, -100);
+      End = null; //so that the airplane continues to taxiways and runways
     }
     
     JSONObject toJSON() {

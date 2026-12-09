@@ -163,6 +163,12 @@ public void loadButtonClicked(GButton source, GEvent event) { //_CODE_:loadButto
   loadAirport(userAirport.name);
 } //_CODE_:loadButton:343771:
 
+public void simulationButtonClicked(GButton source, GEvent event) { //_CODE_:startSimulationButton:748232:
+  StartSimulation = true;
+  startSimulationButton.setVisible(false);
+  designerScreen();
+} //_CODE_:startSimulationButton:748232:
+
 
 
 // Create all the GUI controls. 
@@ -290,14 +296,14 @@ public void createGUI(){
   interactiveRotation.setLocalColorScheme(GCScheme.RED_SCHEME);
   interactiveRotation.setOpaque(false);
   interactiveRotation.addEventHandler(this, "interactiveRotation_change");
-  showTimeCheckBox = new GCheckbox(AirTrack_Controls, 11, 270, 54, 20);
+  showTimeCheckBox = new GCheckbox(AirTrack_Controls, 13, 270, 54, 20);
   showTimeCheckBox.setIconAlign(GAlign.LEFT, GAlign.MIDDLE);
   showTimeCheckBox.setText("Time");
   showTimeCheckBox.setLocalColorScheme(GCScheme.CYAN_SCHEME);
   showTimeCheckBox.setOpaque(true);
   showTimeCheckBox.addEventHandler(this, "TimeCheckboxClicked");
   showTimeCheckBox.setSelected(true);
-  pauseButton = new GButton(AirTrack_Controls, 84, 271, 57, 20);
+  pauseButton = new GButton(AirTrack_Controls, 84, 270, 57, 20);
   pauseButton.setText("pause");
   pauseButton.setLocalColorScheme(GCScheme.CYAN_SCHEME);
   pauseButton.addEventHandler(this, "simulationPaused");
@@ -330,7 +336,7 @@ public void createGUI(){
   DockCustomInfo.setText("      ");
   DockCustomInfo.setLocalColorScheme(GCScheme.RED_SCHEME);
   DockCustomInfo.setOpaque(false);
-  UserAirportNameLabel = new GLabel(AirTrack_Controls, 21, 234, 80, 20);
+  UserAirportNameLabel = new GLabel(AirTrack_Controls, 17, 234, 80, 20);
   UserAirportNameLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   UserAirportNameLabel.setText("Airport Name");
   UserAirportNameLabel.setOpaque(false);
@@ -351,6 +357,10 @@ public void createGUI(){
   loadButton.setText("load");
   loadButton.setLocalColorScheme(GCScheme.CYAN_SCHEME);
   loadButton.addEventHandler(this, "loadButtonClicked");
+  startSimulationButton = new GButton(AirTrack_Controls, 5, 263, 147, 30);
+  startSimulationButton.setText("Start Simulation");
+  startSimulationButton.setLocalColorScheme(GCScheme.RED_SCHEME);
+  startSimulationButton.addEventHandler(this, "simulationButtonClicked");
   AirTrack_Controls.loop();
 }
 
@@ -393,3 +403,4 @@ GTextField userAirportName;
 GButton saveButton; 
 GButton demoButton; 
 GButton loadButton; 
+GButton startSimulationButton; 

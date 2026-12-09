@@ -119,4 +119,3 @@ void loadAirport(String saveFileName) {
 
     println("Debug: Loaded " + Objects.size() + " objects from saves/" + saveFileName + ".json");
 }
-

@@ -12,9 +12,8 @@ class Runway extends ObjectClass {
     this.runwayLength = rLength;
     this.runwayWidth = 100;      //set for right now, but can be made user-adjustable
     this.rotation = rotation;
-    this.startPoint = new PVector (centerX, centerY + this.runwayLength/2);
-    this.endPoint = new PVector (centerX, centerY - this.runwayLength/2);
-
+    updateRunwayEndpoints();
+    
     addRect (0, 0, this.runwayWidth, this.runwayLength, color(100));
     addPolygon (color(255),  0,-22.5,  -15,-7.5,  -7.5,-7.5,  -7.5,22.5,  7.5,22.5,  7.5,-7.5,   15,-7.5); //arrow
     //lane markers
@@ -29,8 +28,7 @@ class Runway extends ObjectClass {
         
     this.runwayLength = newLength;
 
-    this.startPoint = getAbsolutePosition(0, this.runwayLength/2);
-    this.endPoint = getAbsolutePosition(0, -this.runwayLength/2);
+    this.updateRunwayEndpoints();
 
     parts = new ArrayList<ShapePart>();
 
@@ -45,6 +43,21 @@ class Runway extends ObjectClass {
     
   }//end of method 
   
+  
+  //updates the start and end psoitons
+  void updateRunwayEndpoints() {
+    PVector newStart = getAbsolutePosition(0, runwayLength / 2);
+    PVector newEnd = getAbsolutePosition(0, -runwayLength / 2);
+
+    if (startPoint == null) {
+        startPoint = new PVector(newStart.x, newStart.y);
+        endPoint = new PVector(newEnd.x, newEnd.y);
+    }
+    else {
+        startPoint.set(newStart.x, newStart.y);
+        endPoint.set(newEnd.x, newEnd.y);
+    }
+  }
   
   JSONObject toJSON() {
     JSONObject j = super.toJSON();

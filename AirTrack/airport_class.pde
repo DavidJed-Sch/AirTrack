@@ -3,6 +3,8 @@ class Airport extends ObjectClass {
   //FIELDS 
   ArrayList <ObjectClass> airComponents;    //includes runways, planes, docks etc
   ArrayList <Dock> allDocks;
+  ArrayList <Taxiway> allTaxiways;
+  ArrayList <Runway> allRunways;
   int numPeople;
   String name;
   // maybe make this a list of ids/strings? I have a function to get the object by ID & Name :melt:
@@ -14,6 +16,8 @@ class Airport extends ObjectClass {
    this.name = name;
    this.airComponents = new ArrayList();
    this.allDocks = new ArrayList();
+   this.allTaxiways = new ArrayList();
+   this.allRunways = new ArrayList();
   }
   
   //METHODS
