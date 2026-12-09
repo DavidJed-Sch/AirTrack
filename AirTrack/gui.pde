@@ -151,7 +151,7 @@ public void userAirportNamed(GTextField source, GEvent event) { //_CODE_:userAir
 
 public void saveButtonClicked(GButton source, GEvent event) { //_CODE_:saveButton:751649:
   println("saveLoadButton - GButton >> GEvent." + event + " @ " + millis());
-  saveAirport("Test123");
+  saveAirport(userAirport.name);
 } //_CODE_:saveButton:751649:
 
 public void demoButtonClicked(GButton source, GEvent event) { //_CODE_:demoButton:419619:
@@ -160,7 +160,7 @@ public void demoButtonClicked(GButton source, GEvent event) { //_CODE_:demoButto
 
 public void loadButtonClicked(GButton source, GEvent event) { //_CODE_:loadButton:343771:
   println("loadButton - GButton >> GEvent." + event + " @ " + millis());
-  loadAirport("Test123");
+  loadAirport(userAirport.name);
 } //_CODE_:loadButton:343771:
 
 
