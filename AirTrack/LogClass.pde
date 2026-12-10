@@ -28,6 +28,7 @@ void saveAirport(String saveFileName) {
     world.setInt("dayCount", dayCount);
     world.setFloat("windSpeed", windSpeed);
     world.setString("weather", CurrWeather.condition);
+    world.setFloat("zoom", simulation.scale);
     
     // my test constants. likely will remove later lmao.
     // edit: I removed them
@@ -117,6 +118,15 @@ void loadAirport(String saveFileName) {
         CurrWeather.condition = world.getString("weather");
         windSpeed = world.getFloat("windSpeed");
         Wind_Speed.setValue(windSpeed);
+        simulation.scale = world.getFloat("zoom");
+    }
+
+    for (ObjectClass obj : Objects) { // THIS WAS THE MAIN BUG. forgot to add this :sob:
+        if (obj instanceof Airport) {
+            String keepName = userAirport.name;
+            userAirport = (Airport) obj;
+            userAirport.name = keepName;
+        }
     }
 
     println("Debug: Loaded " + Objects.size() + " objects from saves/" + saveFileName + ".json");

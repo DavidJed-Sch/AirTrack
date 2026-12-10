@@ -22,7 +22,7 @@ String selectedObject;
 int dockCount = 1;
 int taxiwayCount = 1;
 int lastSpawn = 0; 
-float spawnSeconds = 15;
+float spawnSeconds = 1;
 int totalPassengers = 100;
 int passengersCreated = 0; 
 int prevPassengerBatch = 0;
@@ -43,6 +43,12 @@ void setup() {
     size(1000, 600); //temp size
     createGUI();
     println("Hello from AirTrack!!");
+    println("Created by David, Anaum and Jason.");
+
+    // for our "Guests" and beta testers
+    println("------ TIPS ------");
+    println("Don't know what to do? Load a demo!");
+    println("Want to make airport? make sure you have a dock and runway. connect them by overlapping the two objects!");
 
     //Initializing values and screens
     designerScreen();
@@ -178,6 +184,7 @@ void draw() {
     }
      
      //only draw if the simulation is NOT paused
+     //printArray(Objects);
      for (ObjectClass obj : Objects) {
        obj.draw(); 
      }

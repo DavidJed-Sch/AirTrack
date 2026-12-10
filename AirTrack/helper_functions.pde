@@ -281,11 +281,19 @@
  
  
   void spawnPlanes() {
-   if (dockCount > 1 && StartSimulation) {
-     Plane userPlane = new Plane (0, 0, 0, 5, color(230), "Users Planes");
-     //Objects.add(userPlane);
-     userPlane.dock(userAirport.allDocks.get(0), userAirport.allTaxiways.get(0), userAirport.allRunways.get(0)); // index out of bounds
-   } 
+   if (!StartSimulation || userAirport.allDocks.size() == 0 || userAirport.allRunways.size() == 0)
+     return;
+
+   int holding = 0; // max 3 planes circling at once to not clutter the screen (user will never know...)
+   for (ObjectClass obj : Objects)
+     if (obj instanceof Plane && ((Plane) obj).status.equals("Holding"))
+     
+       holding++;
+   if (holding >= 3)
+     return;
+
+   Plane userPlane = new Plane (random(150, width - 150), random(150, height - 150), random(360), 8.5, color(230), "Plane!!");
+   userPlane.status = "Holding";
  }
 
 
