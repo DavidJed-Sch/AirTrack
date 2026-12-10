@@ -26,13 +26,14 @@ float spawnSeconds = 5;
 int totalPassengers = 100;
 int passengersCreated = 0; 
 int prevPassengerBatch = 0;
-int newPassengerTimeInterval = 3000; //new passengers will "arrive" every 2 seconds
+int newPassengerTimeInterval = 3000;
 float timeOfDay = 0;
 float daySeconds = 60;
 int dayCount = 1;
 boolean drawAnimal = false;
 boolean StartSimulation = false;
-
+PImage cow;
+//Creating objects that will always be used 
 Animal animal;
 ObjectClass test;
 Runway testRunway;
@@ -40,7 +41,7 @@ Airport userAirport;
 int x_t = 0;
 
 void setup() {
-    size(1000, 600); //temp size
+    size(1000, 600);
     createGUI();
     println("Hello from AirTrack!!");
     println("Created by David, Anaum and Jason.");
@@ -56,42 +57,10 @@ void setup() {
     CurrWeather.rainvals();
     animal = new Animal (width/2, height/2);
     userAirport = new Airport ("UserAirport"); // only takes a name
-
-    
-    //test = new ObjectClass(100, 100, "Test", new DrawPos[] { // float centerX, float centerY, String objectName, DrawPos[] coordinates
-    //    new DrawPos("point", new PVector(0, 0)),
-    //    new DrawPos("point", new PVector(50, 0)),
-    //    new DrawPos("point", new PVector(0, 50))
-    //});
-    //test.visible = false;
-
-    
-    //testRunway = new Runway (300, 300, 300, PI,  "runwayTest");  //float centerX, float centerY, float length, float rotation(radians), String name
-    //testRunway.rotation = 0;
-    
-
-    //Plane plane1 = new Plane(100, 150, 0, 0.5, color(230), "Test Plane1"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
-
-
-    //Plane plane2 = new Plane(100, 400, 20, 0.5, color(230), "Test Plane2"); // float centerX, float centerY, float headingDeg, float speed, color bodyColor, String name
-    
-    //plane1.land(testRunway);
-    //plane2.land(testRunway);
-    
-       //test.debug();
-    
+    cow = loadImage("cow.png");
+    cow.resize(50,50);
 }
-  //void spawnDeparture(){
-  //  float heading = degrees(testRunway.rotation - HALF_PI) + random(-30, 30);
-  //  Plane p = new Plane(testRunway.Position.x, testRunway.Position.y, heading, 2, color(230), "Departing");
-  //  p.status = "Departing";
-    
-  //  float[] turns = {0, 0, 0.01, -0.01}; //4 possible turn rates, 0 is straight, positive curves clockwise, negative curves counterclockwise
-  //  p.turnRate = turns[int(random(turns.length))]; //picks on value form the list at random and makes plane turn in that direction
-  //  //Objects.add(p);
-    
-  //}
-    
+
 
 void draw() {
     background(BgColor); //temp bg
@@ -104,21 +73,17 @@ void draw() {
         dayCount += 1;
       }
       
-      
-      userAirport.passengerFlow();
-      objectInteract();
-      lengthSliderVisibility();
+      //every frame....
+      userAirport.passengerFlow(); //make sure the passengers are moving between dock and planes
+      objectInteract();            //check if objects have been interacted with
+      lengthSliderVisibility();   //GUI visibility
+        
     
-    
-    //testRunway.draw();
-    
-    
-    //generates new airplanes at regukar intervals
+    //generates new airplanes at regular intervals
     if(frameCount - lastSpawn >= spawnSeconds * frameRate) {
-      //spawnDeparture();
       if (StartSimulation)
         spawnPlanes();
-      lastSpawn = frameCount;
+      lastSpawn = frameCount; 
       }
       
       //update all object positions
@@ -132,24 +97,11 @@ void draw() {
         }
       }
         
-
-      //x_t++;
-      //test.Position = new PVector(x_t, 100);
-      //test.rotation = (float) x_t/100;
-      //test.draw();
-      
-      //testRunway.draw();
       userAirport.draw();
-
-
-      //for (ObjectClass obj : Objects) {
-      //    obj.draw();    
-      //}
-      
+       
+      //Create and updates clock
       fill(255);
       textSize(16);
-      
-      //Updates clock
       int hours = int(timeOfDay);
       int minutes = int((timeOfDay - hours) * 60);
       
@@ -184,21 +136,13 @@ void draw() {
     }
      
      //only draw if the simulation is NOT paused
-     //printArray(Objects);
      for (ObjectClass obj : Objects) {
        obj.draw(); 
      }
      userAirport.draw();
     
-
-    //for (ObjectClass obj : Objects) {
-    //  obj.draw();
-    //}
-    //printArray(trackedObjects);
-    
     //weather conditions
     CurrWeather.snow();
     CurrWeather.rain();
     CurrWeather.storm();
-    
 }

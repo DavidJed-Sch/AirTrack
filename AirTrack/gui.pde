@@ -314,7 +314,7 @@ public void createGUI(){
   pauseButton.addEventHandler(this, "simulationPaused");
   PlaneInfo = new GLabel(AirTrack_Controls, 17, 120, 185, 114);
   PlaneInfo.setTextAlign(GAlign.LEFT, GAlign.TOP);
-  PlaneInfo.setText("Flight Status:\n \nMax Passenegers:\n \nCurrent # Passengers:\n");
+  PlaneInfo.setText("Flight Status:\n \nMax Passenegers:\n \nCurrent # Passengers:\n \nPassenger Satisfaction:");
   PlaneInfo.setLocalColorScheme(GCScheme.RED_SCHEME);
   PlaneInfo.setOpaque(false);
   CustomAirplaneInfoText = new GLabel(AirTrack_Controls, 102, 120, 185, 114);
