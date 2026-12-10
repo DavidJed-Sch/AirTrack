@@ -171,7 +171,7 @@ public void simulationButtonClicked(GButton source, GEvent event) { //_CODE_:sta
 } //_CODE_:startSimulationButton:748232:
 
 public void influxPlanesChanged(GSlider source, GEvent event) { //_CODE_:influxOfPlanesSlider:677231:
-  spawnSeconds = influxOfPlanesSlider.getValueI();
+  spawnSeconds = 25 - influxOfPlanesSlider.getValueI();
 } //_CODE_:influxOfPlanesSlider:677231:
 
 
