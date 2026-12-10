@@ -186,7 +186,8 @@ void draw() {
      //only draw if the simulation is NOT paused
      //printArray(Objects);
      for (ObjectClass obj : Objects) {
-       obj.draw(); 
+        //obj.debug();
+        obj.draw(); 
      }
      userAirport.draw();
     

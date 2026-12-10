@@ -1,18 +1,19 @@
 [
   {
-    "dayCount": 2,
+    "dayCount": 8,
     "weather": "clear",
+    "zoom": 1,
     "type": "World",
     "windSpeed": 1,
-    "timeOfDay": 13.553627967834473
+    "timeOfDay": 3.680131673812866
   },
   {
     "visible": true,
     "rotation": 0,
-    "velocityX": -1.0807716846466064,
+    "velocityX": -1.6679039001464844,
     "type": "Animal",
-    "velocityY": 1.133474588394165,
-    "speed": 11.89716625213623,
+    "velocityY": 1.8766047954559326,
+    "speed": 13.95157241821289,
     "positionX": 500,
     "positionY": 300,
     "jumpiness": 30,
@@ -24,74 +25,612 @@
   {
     "components": [],
     "visible": true,
+    "allRunways": [
+      3,
+      5,
+      12
+    ],
+    "allTaxiways": [
+      4,
+      6,
+      8,
+      10,
+      13
+    ],
     "rotation": 0,
     "name": "UserAirport",
     "x": 500,
     "y": 300,
     "id": 2,
-    "type": "Airport"
+    "type": "Airport",
+    "allDocks": [
+      7,
+      9,
+      11,
+      14
+    ]
   },
   {
-    "endPointX": 851.72021484375,
+    "endPointX": 748.9622802734375,
     "visible": true,
-    "endPointY": 213.5322265625,
-    "rotation": 1.8497228622436523,
+    "endPointY": 162.13792419433594,
+    "rotation": 1.5854766368865967,
     "type": "Runway",
     "runwayWidth": 100,
-    "startPointY": 58.4677734375,
-    "startPointX": 310.27978515625,
+    "startPointY": 151.86207580566406,
+    "startPointX": 49.0377197265625,
     "name": "UserRunway 2",
-    "x": 581,
-    "y": 136,
+    "x": 399,
+    "y": 157,
     "id": 3,
-    "runwayLength": 563.20751953125
+    "runwayLength": 700
   },
   {
-    "endPointX": 345,
+    "endPointX": 322,
     "visible": true,
-    "endPointY": 103,
-    "rotation": 0,
+    "endPointY": 216,
+    "rotation": 1.5854766368865967,
     "type": "Taxiway",
-    "startPointY": 303,
-    "startPointX": 345,
+    "startPointY": 416,
+    "startPointX": 322,
     "taxiwayWidth": 80,
     "name": "UserTaxiway3",
-    "x": 345,
-    "y": 203,
+    "x": 322,
+    "y": 316,
     "id": 4,
     "taxiwayLength": 200
   },
   {
+    "endPointX": 91,
     "visible": true,
-    "dockedPlaneID": 9,
-    "peopleWaiting": 0,
+    "endPointY": 100.79244995117188,
     "rotation": 0,
-    "name": "UserDock1",
-    "x": 339,
-    "y": 364,
-    "gatePointX": -1,
+    "type": "Runway",
+    "runwayWidth": 100,
+    "startPointY": 527.20751953125,
+    "startPointX": 91,
+    "name": "UserRunway 4",
+    "x": 91,
+    "y": 314,
     "id": 5,
+    "runwayLength": 426.41510009765625
+  },
+  {
+    "endPointX": 229,
+    "visible": true,
+    "endPointY": 322,
+    "rotation": 0,
+    "type": "Taxiway",
+    "startPointY": 522,
+    "startPointX": 229,
+    "taxiwayWidth": 80,
+    "name": "UserTaxiway5",
+    "x": 229,
+    "y": 422,
+    "id": 6,
+    "taxiwayLength": 200
+  },
+  {
+    "visible": true,
+    "dockedPlaneID": 80,
+    "peopleWaiting": 91,
+    "rotation": 1.4973946809768677,
+    "name": "UserDock1",
+    "x": 711,
+    "y": 430,
+    "gatePointX": -1,
+    "id": 7,
     "type": "Dock",
     "gatePointY": -1,
     "capacity": 400
   },
   {
-    "passengers": 0,
-    "passengersonBoard": 0,
+    "endPointX": 243.5128173828125,
     "visible": true,
+    "endPointY": 331.0522155761719,
+    "rotation": 2.466296911239624,
+    "type": "Taxiway",
+    "startPointY": 174.94778442382812,
+    "startPointX": 118.4871826171875,
+    "taxiwayWidth": 80,
+    "name": "UserTaxiway7",
+    "x": 181,
+    "y": 253,
+    "id": 8,
+    "taxiwayLength": 200
+  },
+  {
+    "visible": true,
+    "dockedPlaneID": 81,
+    "peopleWaiting": 9,
+    "rotation": 0,
+    "name": "UserDock2",
+    "x": 358,
+    "y": 509,
+    "gatePointX": -1,
+    "id": 9,
+    "type": "Dock",
+    "gatePointY": -1,
+    "capacity": 400
+  },
+  {
+    "endPointX": 790.2762451171875,
+    "visible": true,
+    "endPointY": 334.2098693847656,
+    "rotation": 1.4973946809768677,
+    "type": "Taxiway",
+    "startPointY": 295.7901306152344,
+    "startPointX": 417.7237548828125,
+    "taxiwayWidth": 80,
+    "name": "UserTaxiway9",
+    "x": 604,
+    "y": 315,
+    "id": 10,
+    "taxiwayLength": 374.5283203125
+  },
+  {
+    "visible": true,
+    "dockedPlaneID": 83,
+    "peopleWaiting": 0,
+    "rotation": 0,
+    "name": "UserDock3",
+    "x": 886,
+    "y": 331,
+    "gatePointX": -1,
+    "id": 11,
+    "type": "Dock",
+    "gatePointY": -1,
+    "capacity": 400
+  },
+  {
+    "endPointX": 829.0216674804688,
+    "visible": true,
+    "endPointY": 45.757080078125,
+    "rotation": 1.5854766368865967,
+    "type": "Runway",
+    "runwayWidth": 100,
+    "startPointY": 36.242919921875,
+    "startPointX": 180.97833251953125,
+    "name": "UserRunway 11",
+    "x": 505,
+    "y": 41,
+    "id": 12,
+    "runwayLength": 648.1131591796875
+  },
+  {
+    "endPointX": 148,
+    "visible": true,
+    "endPointY": 5,
+    "rotation": 3.1269123554229736,
+    "type": "Taxiway",
+    "startPointY": 205,
+    "startPointX": 148,
+    "taxiwayWidth": 80,
+    "name": "UserTaxiway12",
+    "x": 148,
+    "y": 105,
+    "id": 13,
+    "taxiwayLength": 200
+  },
+  {
+    "visible": true,
+    "dockedPlaneID": 82,
+    "peopleWaiting": 0,
+    "rotation": 1.5854766368865967,
+    "name": "UserDock4",
+    "x": 545,
+    "y": 452,
+    "gatePointX": -1,
+    "id": 14,
+    "type": "Dock",
+    "gatePointY": -1,
+    "capacity": 400
+  },
+  {
+    "passengersonBoard": 0,
     "turnRate": 0,
     "bodyColor": -1644826,
-    "rotation": 0.27892765402793884,
+    "boardProgress": 0,
     "maxPassengers": 300,
-    "targetY": 213.5322265625,
-    "targetX": 851.72021484375,
     "type": "Plane",
-    "speed": 5,
+    "speed": 8.5,
+    "id": 31,
+    "passengers": 0,
+    "visible": true,
+    "rotation": 662.5164184570312,
+    "targetY": -1,
+    "targetX": -1,
+    "pathIndex": 0,
+    "boardSeconds": 0,
     "endY": -1,
+    "targetPassengers": 0,
     "endX": -1,
-    "name": "Users Planes",
-    "x": 675.59375,
-    "y": 163.09071350097656,
-    "id": 9
+    "assignedDockID": -1,
+    "name": "Plane!!",
+    "x": 365.3044128417969,
+    "targetTaxiwayID": -1,
+    "y": 289.7545471191406,
+    "assignedRunwayID": -1,
+    "status": "Holding"
+  },
+  {
+    "passengersonBoard": 0,
+    "turnRate": 0,
+    "bodyColor": -1644826,
+    "boardProgress": 0,
+    "maxPassengers": 300,
+    "type": "Plane",
+    "speed": 8.5,
+    "id": 70,
+    "passengers": 0,
+    "visible": true,
+    "rotation": 193.91880798339844,
+    "targetY": -1,
+    "targetX": -1,
+    "pathIndex": 0,
+    "boardSeconds": 0,
+    "endY": -1,
+    "targetPassengers": 0,
+    "endX": -1,
+    "assignedDockID": -1,
+    "name": "Plane!!",
+    "x": 442.5345458984375,
+    "targetTaxiwayID": -1,
+    "y": 328.2955322265625,
+    "assignedRunwayID": -1,
+    "status": "Holding"
+  },
+  {
+    "passengersonBoard": 278,
+    "turnRate": 0,
+    "bodyColor": -1644826,
+    "boardProgress": 1,
+    "maxPassengers": 300,
+    "type": "Plane",
+    "speed": 8.5,
+    "path": [
+      {
+        "x": 886,
+        "y": 331
+      },
+      {
+        "x": 790.7598876953125,
+        "y": 301.266845703125
+      },
+      {
+        "x": 417.8543395996094,
+        "y": 323.15228271484375
+      },
+      {
+        "x": 248.66583251953125,
+        "y": 290.29168701171875
+      },
+      {
+        "x": 87.26630401611328,
+        "y": 199.95291137695312
+      },
+      {
+        "x": 91,
+        "y": 527.20751953125
+      },
+      {
+        "x": 91,
+        "y": 100.79244995117188
+      }
+    ],
+    "id": 77,
+    "passengers": 278,
+    "visible": true,
+    "rotation": 3.0829689502716064,
+    "targetY": -1,
+    "targetX": -1,
+    "pathIndex": 2,
+    "boardSeconds": 9.805826187133789,
+    "endY": -1,
+    "targetPassengers": 278,
+    "endX": -1,
+    "assignedDockID": 11,
+    "name": "Plane!!",
+    "x": 527.7139892578125,
+    "targetTaxiwayID": -1,
+    "y": 316.70452880859375,
+    "assignedRunwayID": 5,
+    "status": "Departing"
+  },
+  {
+    "passengersonBoard": 276,
+    "turnRate": 0,
+    "bodyColor": -1644826,
+    "boardProgress": 1,
+    "maxPassengers": 300,
+    "type": "Plane",
+    "speed": 8.5,
+    "path": [
+      {
+        "x": 545,
+        "y": 452
+      },
+      {
+        "x": 546.468017578125,
+        "y": 352.0107727050781
+      },
+      {
+        "x": 417.8543395996094,
+        "y": 323.15228271484375
+      },
+      {
+        "x": 248.66583251953125,
+        "y": 290.29168701171875
+      },
+      {
+        "x": 149.5480194091797,
+        "y": 186.640380859375
+      },
+      {
+        "x": 183.3860321044922,
+        "y": 45.33055877685547
+      },
+      {
+        "x": 180.97833251953125,
+        "y": 36.242919921875
+      },
+      {
+        "x": 829.0216674804688,
+        "y": 45.757080078125
+      }
+    ],
+    "id": 79,
+    "passengers": 276,
+    "visible": true,
+    "rotation": 0.014680038206279278,
+    "targetY": -1,
+    "targetX": -1,
+    "pathIndex": 7,
+    "boardSeconds": 4.293468475341797,
+    "endY": -1,
+    "targetPassengers": 276,
+    "endX": -1,
+    "assignedDockID": 14,
+    "name": "Plane!!",
+    "x": 656.926025390625,
+    "targetTaxiwayID": -1,
+    "y": 43.23052978515625,
+    "assignedRunwayID": 12,
+    "status": "Departing"
+  },
+  {
+    "passengersonBoard": 183,
+    "turnRate": 0,
+    "bodyColor": -1644826,
+    "boardProgress": 0.69306880235672,
+    "maxPassengers": 300,
+    "type": "Plane",
+    "speed": 8.5,
+    "path": [
+      {
+        "x": 49.0377197265625,
+        "y": 151.86207580566406
+      },
+      {
+        "x": 118.4871826171875,
+        "y": 174.94778442382812
+      },
+      {
+        "x": 248.66583251953125,
+        "y": 290.29168701171875
+      },
+      {
+        "x": 417.8543395996094,
+        "y": 323.15228271484375
+      },
+      {
+        "x": 703.6664428710938,
+        "y": 330.269287109375
+      },
+      {
+        "x": 711,
+        "y": 430
+      }
+    ],
+    "id": 80,
+    "passengers": 183,
+    "visible": true,
+    "rotation": 1.4973942041397095,
+    "targetY": -1,
+    "targetX": -1,
+    "pathIndex": 6,
+    "boardSeconds": 6.060160160064697,
+    "endY": -1,
+    "targetPassengers": 265,
+    "endX": -1,
+    "assignedDockID": 7,
+    "name": "Plane!!",
+    "x": 711,
+    "targetTaxiwayID": -1,
+    "y": 430,
+    "assignedRunwayID": 3,
+    "status": "Boarding"
+  },
+  {
+    "passengersonBoard": 64,
+    "turnRate": 0,
+    "bodyColor": -1644826,
+    "boardProgress": 0.21942125260829926,
+    "maxPassengers": 300,
+    "type": "Plane",
+    "speed": 8.5,
+    "path": [
+      {
+        "x": 91,
+        "y": 527.20751953125
+      },
+      {
+        "x": 87.26630401611328,
+        "y": 199.95291137695312
+      },
+      {
+        "x": 200.64596557617188,
+        "y": 339.0286865234375
+      },
+      {
+        "x": 263.5,
+        "y": 478
+      },
+      {
+        "x": 358,
+        "y": 509
+      }
+    ],
+    "id": 81,
+    "passengers": 64,
+    "visible": true,
+    "rotation": 0.31697937846183777,
+    "targetY": -1,
+    "targetX": -1,
+    "pathIndex": 5,
+    "boardSeconds": 7.140359878540039,
+    "endY": -1,
+    "targetPassengers": 293,
+    "endX": -1,
+    "assignedDockID": 9,
+    "name": "Plane!!",
+    "x": 358,
+    "targetTaxiwayID": -1,
+    "y": 509,
+    "assignedRunwayID": 5,
+    "status": "Boarding"
+  },
+  {
+    "passengersonBoard": 0,
+    "turnRate": 0,
+    "bodyColor": -1644826,
+    "boardProgress": 0,
+    "maxPassengers": 300,
+    "type": "Plane",
+    "speed": 8.5,
+    "path": [
+      {
+        "x": 49.0377197265625,
+        "y": 151.86207580566406
+      },
+      {
+        "x": 118.4871826171875,
+        "y": 174.94778442382812
+      },
+      {
+        "x": 248.66583251953125,
+        "y": 290.29168701171875
+      },
+      {
+        "x": 417.8543395996094,
+        "y": 323.15228271484375
+      },
+      {
+        "x": 546.468017578125,
+        "y": 352.0107727050781
+      },
+      {
+        "x": 545,
+        "y": 452
+      }
+    ],
+    "id": 82,
+    "passengers": 0,
+    "visible": true,
+    "rotation": 1.585477590560913,
+    "targetY": -1,
+    "targetX": -1,
+    "pathIndex": 5,
+    "boardSeconds": 0,
+    "endY": -1,
+    "targetPassengers": 0,
+    "endX": -1,
+    "assignedDockID": 14,
+    "name": "Plane!!",
+    "x": 546.1561279296875,
+    "targetTaxiwayID": -1,
+    "y": 373.25848388671875,
+    "assignedRunwayID": 3,
+    "status": "Taxiing"
+  },
+  {
+    "passengersonBoard": 0,
+    "turnRate": 0,
+    "bodyColor": -1644826,
+    "boardProgress": 0,
+    "maxPassengers": 300,
+    "type": "Plane",
+    "speed": 8.5,
+    "path": [
+      {
+        "x": 49.0377197265625,
+        "y": 151.86207580566406
+      },
+      {
+        "x": 118.4871826171875,
+        "y": 174.94778442382812
+      },
+      {
+        "x": 248.66583251953125,
+        "y": 290.29168701171875
+      },
+      {
+        "x": 417.8543395996094,
+        "y": 323.15228271484375
+      },
+      {
+        "x": 790.7598876953125,
+        "y": 301.266845703125
+      },
+      {
+        "x": 886,
+        "y": 331
+      }
+    ],
+    "id": 83,
+    "passengers": 0,
+    "visible": true,
+    "rotation": -3.0787997245788574,
+    "targetY": -1,
+    "targetX": -1,
+    "pathIndex": 0,
+    "boardSeconds": 0,
+    "endY": -1,
+    "targetPassengers": 0,
+    "endX": -1,
+    "assignedDockID": 11,
+    "name": "Plane!!",
+    "x": 844.3231811523438,
+    "targetTaxiwayID": -1,
+    "y": 201.8661346435547,
+    "assignedRunwayID": 3,
+    "status": "Landing"
+  },
+  {
+    "passengersonBoard": 0,
+    "turnRate": 0,
+    "bodyColor": -1644826,
+    "boardProgress": 0,
+    "maxPassengers": 300,
+    "type": "Plane",
+    "speed": 8.5,
+    "id": 84,
+    "passengers": 0,
+    "visible": true,
+    "rotation": 5.694952487945557,
+    "targetY": -1,
+    "targetX": -1,
+    "pathIndex": 0,
+    "boardSeconds": 0,
+    "endY": -1,
+    "targetPassengers": 0,
+    "endX": -1,
+    "assignedDockID": -1,
+    "name": "Plane!!",
+    "x": 558.8026123046875,
+    "targetTaxiwayID": -1,
+    "y": 328.1875305175781,
+    "assignedRunwayID": -1,
+    "status": "Holding"
   }
 ]

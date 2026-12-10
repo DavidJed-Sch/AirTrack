@@ -1,4 +1,4 @@
-boolean debugPaths = true; // for myself to see what im doing LMAO
+boolean debugPaths = false; // for myself to see what im doing LMAO
 
 class Airport extends ObjectClass {
   
@@ -265,8 +265,7 @@ class Airport extends ObjectClass {
 
   void draw() {
     super.draw();
-    if (!debugPaths || this != userAirport)
-      return;
+
 
     // Anything past this is for my OWN personal needs as a dev.
     // Rather than guessing I figured it might acc be good to visualize the paths
@@ -283,7 +282,10 @@ class Airport extends ObjectClass {
       }
     }
 
+    // debug code for myself
     // remaining path of every plane
+    if (!debugPaths || this != userAirport)
+      return;
     stroke(0, 200, 255);
     strokeWeight(2);
     for (ObjectClass o : Objects) {
