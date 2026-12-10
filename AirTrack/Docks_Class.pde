@@ -1,6 +1,6 @@
 class Dock extends ObjectClass {
   
-   //FIELDS 
+  //FIELDS 
   int peopleWaiting = 0;
   int capacity = 400;
   Plane dockedPlane = null;
@@ -10,28 +10,28 @@ class Dock extends ObjectClass {
   Dock (float centerX, float centerY,String name) {   
     super(centerX, centerY, name);
      
-   //drawing docks <-- for right now these are the same for each airport 
+   //drawing the dock 
    addRect (0, 0, 200, 150, color(60));
-   //addPolygon (color(255),  0,-22.5,  -15,-7.5,  -7.5,-7.5,  -7.5,22.5,  7.5,22.5,  7.5,-7.5,   15,-7.5); //arrow
   }//end of constructor 
   
   
-  
   //METHODS
-  
   void dockToPlane (Plane p) {
-    if (p == null)
-        return;
-      this.dockedPlane = p;
-      int openSeats = p.maxPassengers - p.passengersonBoard;
-      int passengersBoarding = min(this.peopleWaiting, openSeats);
+    if (p == null)  //if there is no plane
+        return;     //do nothing
+     
+    //otherwise..
+    this.dockedPlane = p;
+    int openSeats = p.maxPassengers - p.passengersonBoard;        //calculate the number of open seats on the plane
+    int passengersBoarding = min(this.peopleWaiting, openSeats);  //fill the plane with passengers
       
-      p.passengersonBoard += passengersBoarding;
-      peopleWaiting -= passengersBoarding;
+    p.passengersonBoard += passengersBoarding;   //updates the number of people on the plane
+    peopleWaiting -= passengersBoarding;         //updates the number of people at the doc
   }//end of method
   
   
-  
+  //EVERYTHING BELOW IS FOR SAVING AND LOADING
+  //saves all values of the dock (position, rotation, capacity etc)
   JSONObject toJSON() {
     JSONObject j = super.toJSON();
     j.setInt("peopleWaiting", peopleWaiting);

@@ -1,4 +1,3 @@
-
 // encapsulates features needed for logging statistics and writing data for our program
 class Log {
     String logType;
@@ -12,8 +11,6 @@ class Log {
 
 class logger {
     ArrayList<Log> LogList = new ArrayList<Log>();
-
-
 }
 
 
@@ -30,8 +27,6 @@ void saveAirport(String saveFileName) {
     world.setString("weather", CurrWeather.condition);
     world.setFloat("zoom", simulation.scale);
     
-    // my test constants. likely will remove later lmao.
-    // edit: I removed them
     arr.append(world);
 
     for (ObjectClass obj : Objects) {

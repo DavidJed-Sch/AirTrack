@@ -301,4 +301,3 @@ class Airport extends ObjectClass {
     noStroke();
   }
 }
-

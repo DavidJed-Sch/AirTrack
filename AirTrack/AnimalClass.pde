@@ -14,34 +14,36 @@ class Animal extends ObjectClass {
     this.velocity = new PVector (random(-2,2), random(-2,2));
     this.speed = random(10, 20);
     this.jumpiness = 30;
-
   }
   
   //METHODS 
   
   void drawAnimal() {
-    //eventually change this to an image of a HORSE!!
+    //draws the cow 
     noStroke();
     fill (255, 0, 0);
-    square (this.position.x, this.position.y, 40);    
+    image( cow, this.position.x, this.position.y);
   }
   
   void move() {
+   //randomly change the direction of the cow
    if (random(0,100) < this.jumpiness) {
      this.pickNewDirection(); 
    
+   //add the current velocity to the position of the cow
    this.position.add(this.velocity);
   }
   }
   
   void pickNewDirection() {
+    //Chooses a random angle, creates a unit vector and updates the velocity
     float randomAngle = random (0, TWO_PI);
     PVector unitVector = new PVector (cos(randomAngle), sin(randomAngle));
     this.velocity = PVector.mult(unitVector, this.speed);
   }
   
   
-  void checkBoundaries() {
+  void checkBoundaries() { //if the cow is ever off-screen, stop drawing it and reset position
     if (this.position.x > width+40 || this.position.x < 0-40){
       drawAnimal = false;
       this.position.x = width/2;
@@ -58,7 +60,9 @@ class Animal extends ObjectClass {
   if (!drawAnimal) 
     Emergency.setSelected(0);
   }
-  
+   
+  //EVERYTHING BELOW IS USED FOR SAVING AND LOADING 
+  //saves all values of the cow
   JSONObject toJSON() {
     JSONObject j = super.toJSON();
 

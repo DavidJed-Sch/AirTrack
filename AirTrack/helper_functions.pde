@@ -1,16 +1,5 @@
 // helper functions 
 
-
-//screen control
-   // economics    ---- influx of people, emergencies on ground, "shutdown" button
-   // environment       ---- weather, wind, accidents
-   // designer          --- place runways, docks, taxiways etc
-   
-   
-   
-  // interactive      ---- this will be done on the main screen
-  
- 
   void environmentScreen(){
     Weather.setVisible(true);
     Wind_Speed.setVisible(true);
@@ -212,7 +201,7 @@
     if (simulation.lastHighlightedObject instanceof Plane)  {
       Plane selectedPlane = (Plane) (simulation.lastHighlightedObject);
       PlaneInfo.setVisible(true);   
-      CustomAirplaneInfoText.setText("" + selectedPlane.status + "\n" + " " + "\n" + selectedPlane.maxPassengers + "\n" + " " + "\n" + selectedPlane.passengersonBoard);
+      CustomAirplaneInfoText.setText("" + selectedPlane.status + "\n" + " " + "\n" + selectedPlane.maxPassengers + "\n" + " " + "\n" + selectedPlane.passengersonBoard + "\n" + " " + "\n"+ selectedPlane.satisfaction);
       CustomAirplaneInfoText.setVisible(true);      
     }//end of if  
     else {

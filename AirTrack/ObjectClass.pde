@@ -1,42 +1,5 @@
-
-// everything rendered will reference this code here.
-/*
-Class: Object   //all drawn objects will be an extension of this
-
-Fields 
-    PVector Position 
-    ShapePart[] parts // each part is a shape (list of points) with its own colors
-    Image  //could be a custom loaded image of objects instead
-    PVector Scale   // x,y size constraints for the image
-    Int ID     //Custom ID that's unique to the object
-    float rotation // radians, 0 = pointing right (+x)
-
-Methods
-
-    Void draw()
-    Void debug()    //general debugging information
-    Void update()  // called on heartbeat(?)
-
-    Shape helpers (RELATIVE TO CENTER)
-    addShape(points, fill)        // custom list of DrawPos
-    addRect(cx, cy, w, h, fill)   // rectangle centered on (cx, cy) | Good for debugging!
-    addPolygon(fill, x1,y1, x2,y2, ...)  // quick polygon from number pairs | makes my life easier when converting a LOT of stuff
-
-
-Class ShapePart
-Fields:
-    DrawPos[] points
-    color fillColor
-    color strokeColor
-    float strokeW // width
-    boolean hasStroke
-Methods:
-    void Outline() // create outline around shape
-    void draw() // drawing logic of SHAPES here; draw in function calls these
-*/
-
 int IDCount = 0; // global increase counter
-int incremementID() { // maybe just do it manugally but idk if we want more stuff to happen :melt:
+int incremementID() { 
     IDCount +=1;
     return IDCount;
 }
@@ -69,9 +32,7 @@ class Renderer { // this just encapsulates all rendering-based functions for lik
     ArrayList<ObjectClass> findObjectsInPoint(float xPos, float yPos) {
         ArrayList<ObjectClass> foundObjects = new ArrayList<ObjectClass>();
 
-        //printArray(Objects);
         for (ObjectClass objectItem : Objects) {
-            //println(objectItem.isPointInObject(xPos, yPos));
             if (objectItem.isPointInObject(xPos, yPos))
                 foundObjects.add(objectItem);
 

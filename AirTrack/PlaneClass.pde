@@ -11,6 +11,7 @@ class Plane extends ObjectClass {
     PVector target = null;
     PVector End = null;
     color bodyColor;
+    int satisfaction;
     Dock targetDock;
     Taxiway targetTaxiway;
     Runway targetRunway;
@@ -30,6 +31,7 @@ class Plane extends ObjectClass {
         this.speed = speed;
         this.passengersonBoard = 0;
         this.bodyColor = bodyColor;
+        this.satisfaction = int(random(4, 10));
         
         // Color difference
         color wingColor = color(red(bodyColor) * 0.75, green(bodyColor) * 0.75, blue(bodyColor) * 0.75);
@@ -262,6 +264,7 @@ class Plane extends ObjectClass {
         j.setInt("passengersonBoard", passengersonBoard);
         j.setInt("maxPassengers", maxPassengers);
         j.setFloat("turnRate", turnRate);
+        j.setInt("satisfaction", satisfaction);
 
         // future: add coloring
         j.setInt("bodyColor", this.bodyColor);
