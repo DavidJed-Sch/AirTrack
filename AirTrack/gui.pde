@@ -170,6 +170,10 @@ public void simulationButtonClicked(GButton source, GEvent event) { //_CODE_:sta
   designerScreen();
 } //_CODE_:startSimulationButton:748232:
 
+public void influxPlanesChanged(GSlider source, GEvent event) { //_CODE_:influxOfPlanesSlider:677231:
+  spawnSeconds = influxOfPlanesSlider.getValueI();
+} //_CODE_:influxOfPlanesSlider:677231:
+
 
 
 // Create all the GUI controls. 
@@ -235,7 +239,7 @@ public void createGUI(){
   PlaceObjectsLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   PlaceObjectsLabel.setText("Place Object");
   PlaceObjectsLabel.setOpaque(false);
-  placeObjectChooser = new GDropList(AirTrack_Controls, 140, 104, 111, 80, 3, 10);
+  placeObjectChooser = new GDropList(AirTrack_Controls, 141, 104, 111, 80, 3, 10);
   placeObjectChooser.setItems(loadStrings("list_620167"), 0);
   placeObjectChooser.addEventHandler(this, "placeObjects");
   designTabLabel = new GLabel(AirTrack_Controls, 0, 40, 300, 36);
@@ -246,7 +250,7 @@ public void createGUI(){
   interactiveTab.setText("Interactive");
   interactiveTab.setLocalColorScheme(GCScheme.RED_SCHEME);
   interactiveTab.addEventHandler(this, "interactiveTabClicked");
-  rotationLabel = new GLabel(AirTrack_Controls, 15, 148, 80, 20);
+  rotationLabel = new GLabel(AirTrack_Controls, 17, 167, 80, 20);
   rotationLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
   rotationLabel.setText("Rotation");
   rotationLabel.setOpaque(false);
@@ -313,7 +317,7 @@ public void createGUI(){
   PlaneInfo.setText("Flight Status:\n \nMax Passenegers:\n \nCurrent # Passengers:\n");
   PlaneInfo.setLocalColorScheme(GCScheme.RED_SCHEME);
   PlaneInfo.setOpaque(false);
-  CustomAirplaneInfoText = new GLabel(AirTrack_Controls, 104, 120, 185, 114);
+  CustomAirplaneInfoText = new GLabel(AirTrack_Controls, 102, 120, 185, 114);
   CustomAirplaneInfoText.setTextAlign(GAlign.RIGHT, GAlign.TOP);
   CustomAirplaneInfoText.setText("...");
   CustomAirplaneInfoText.setLocalColorScheme(GCScheme.RED_SCHEME);
@@ -332,7 +336,7 @@ public void createGUI(){
   DockInfo.setText("People Waiting");
   DockInfo.setLocalColorScheme(GCScheme.RED_SCHEME);
   DockInfo.setOpaque(false);
-  DockCustomInfo = new GLabel(AirTrack_Controls, 181, 121, 80, 20);
+  DockCustomInfo = new GLabel(AirTrack_Controls, 177, 120, 80, 20);
   DockCustomInfo.setTextAlign(GAlign.RIGHT, GAlign.MIDDLE);
   DockCustomInfo.setText("      ");
   DockCustomInfo.setLocalColorScheme(GCScheme.RED_SCHEME);
@@ -350,7 +354,7 @@ public void createGUI(){
   saveButton.setText("save");
   saveButton.setLocalColorScheme(GCScheme.CYAN_SCHEME);
   saveButton.addEventHandler(this, "saveButtonClicked");
-  demoButton = new GButton(AirTrack_Controls, 28, 152, 80, 30);
+  demoButton = new GButton(AirTrack_Controls, 21, 196, 80, 30);
   demoButton.setText("Demo");
   demoButton.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
   demoButton.addEventHandler(this, "demoButtonClicked");
@@ -362,6 +366,18 @@ public void createGUI(){
   startSimulationButton.setText("Start Simulation");
   startSimulationButton.setLocalColorScheme(GCScheme.RED_SCHEME);
   startSimulationButton.addEventHandler(this, "simulationButtonClicked");
+  influxOfPlanesSlider = new GSlider(AirTrack_Controls, 139, 140, 102, 40, 10.0);
+  influxOfPlanesSlider.setLimits(5.0, 5.0, 20.0);
+  influxOfPlanesSlider.setNbrTicks(5);
+  influxOfPlanesSlider.setNumberFormat(G4P.DECIMAL, 2);
+  influxOfPlanesSlider.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
+  influxOfPlanesSlider.setOpaque(false);
+  influxOfPlanesSlider.addEventHandler(this, "influxPlanesChanged");
+  influxPlaneLabel = new GLabel(AirTrack_Controls, 18, 150, 95, 20);
+  influxPlaneLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  influxPlaneLabel.setText("Influx of Planes");
+  influxPlaneLabel.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
+  influxPlaneLabel.setOpaque(false);
   AirTrack_Controls.loop();
 }
 
@@ -405,3 +421,5 @@ GButton saveButton;
 GButton demoButton; 
 GButton loadButton; 
 GButton startSimulationButton; 
+GSlider influxOfPlanesSlider; 
+GLabel influxPlaneLabel; 

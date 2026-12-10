@@ -43,6 +43,8 @@
     userAirportName.setVisible(false);
     demoButton.setVisible(false);
     startSimulationButton.setVisible(false);
+    influxOfPlanesSlider.setVisible(false);
+    influxPlaneLabel.setVisible(false);
   }
   
   
@@ -89,6 +91,8 @@
     DockInfo.setVisible(false); 
     DockCustomInfo.setVisible(false); 
     demoButton.setVisible(false);
+    influxOfPlanesSlider.setVisible(false);
+    influxPlaneLabel.setVisible(false);
   }
   
   
@@ -97,6 +101,8 @@
     economicsLabel.setVisible(true);
     influxPeopleSlider.setVisible(true);
     demoButton.setVisible(true);
+    influxOfPlanesSlider.setVisible(true);
+    influxPlaneLabel.setVisible(true);
     
     //false stuff
     PlaceObjectsLabel.setVisible(false); 
@@ -158,8 +164,9 @@
     userAirportName.setVisible(false);
     demoButton.setVisible(false);
     startSimulationButton.setVisible(false);
-
-  }
+    influxOfPlanesSlider.setVisible(false);
+    influxPlaneLabel.setVisible(false);
+ }
   
   
   //If object clicked in designer tab

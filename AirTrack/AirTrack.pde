@@ -22,7 +22,7 @@ String selectedObject;
 int dockCount = 1;
 int taxiwayCount = 1;
 int lastSpawn = 0; 
-float spawnSeconds = 1;
+float spawnSeconds = 5;
 int totalPassengers = 100;
 int passengersCreated = 0; 
 int prevPassengerBatch = 0;
