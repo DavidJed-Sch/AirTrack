@@ -10,13 +10,6 @@
 
 
 
-
-## Requirements to run
-
-Uhh ill add some later when I push this for you guys!
-
-
-
 ### What is this?
 
 AirTrack is an interactive simulator for designing and managing airports and air traffic control. Users can design the layout of their airport, including taxiways and docks, and adjust environment variables, like weather and accidents. Once a simulation is running, users can tweak parameters, interact with objects, and view metrics such as the satisfaction of users on a plane, wait times, and landing locations. Users can also view their simulations and collect statistics and data. When satisfied, users can export and load their airport design. A pre-existing demo will also be available for users to view.
