@@ -1,4 +1,4 @@
-boolean debugPaths = false; // for myself to see what im doing LMAO
+boolean debugPaths = false;  //for debuggin
 
 class Airport extends ObjectClass {
   
@@ -8,9 +8,7 @@ class Airport extends ObjectClass {
   ArrayList <Taxiway> allTaxiways;
   ArrayList <Runway> allRunways;
   int numPeople;
-  String name;
-  // maybe make this a list of ids/strings? I have a function to get the object by ID & Name :melt:
- 
+  String name; 
  
   //CONSTRUCTOR
   Airport (String name){
@@ -68,6 +66,8 @@ class Airport extends ObjectClass {
   }
   }
 
+  //EVERYTHING BELOW IS FOR SAVING AND LOADING
+  //stores all values and parameters
   JSONObject toJSON() {
     JSONObject j = super.toJSON();
     JSONArray ids = new JSONArray();

@@ -1,5 +1,6 @@
 // helper functions 
 
+  //environment tab
   void environmentScreen(){
     Weather.setVisible(true);
     Wind_Speed.setVisible(true);
@@ -37,6 +38,7 @@
   }
   
   
+  //designer tab
   void designerScreen() {
     PlaceObjectsLabel.setVisible(true); 
     placeObjectChooser.setVisible(true);
@@ -59,8 +61,6 @@
     }
       
     //false things
-    //LengthSlider.setVisible(false);
-    //runwayLengthLabel.setVisible(false);
     influxPeopleLabel.setVisible(false);
     Weather.setVisible(false);
     Wind_Speed.setVisible(false);
@@ -84,7 +84,7 @@
     influxPlaneLabel.setVisible(false);
   }
   
-  
+  //economics tab
   void economicsScreen() {
     influxPeopleLabel.setVisible(true);
     economicsLabel.setVisible(true);
@@ -122,7 +122,7 @@
 
   }
   
-  
+  //interactive tab
   void interactiveScreen() {
     interactiveLabel.setVisible(true);
     interactiveTabInstructions.setVisible(true);
@@ -161,12 +161,14 @@
   //If object clicked in designer tab
   void lengthSliderVisibility() {
     if (designTabLabel.isVisible()) {
-    
+      
+      //if it's a a runway or taxiway shhow the sliders
       if (simulation.lastHighlightedObject instanceof Runway || simulation.lastHighlightedObject instanceof Taxiway) {
         LengthSlider.setVisible(true);
         runwayLengthLabel.setVisible(true);   
       }
       
+      //or else don't
       else {
         LengthSlider.setVisible(false);
         runwayLengthLabel.setVisible(false);  
@@ -187,6 +189,7 @@
     
     if (interactiveLabel.isVisible()) {
     
+     //if the object is a runway or taxiway, allow rotation and length  changes
     if (simulation.lastHighlightedObject instanceof Runway || simulation.lastHighlightedObject instanceof Taxiway) {
       interactiveRotations.setVisible(true);
       interactiveRotation.setVisible(true);
@@ -197,7 +200,7 @@
       interactiveRotation.setVisible(false); 
     }
     
-    
+    //if its a plane show the info
     if (simulation.lastHighlightedObject instanceof Plane)  {
       Plane selectedPlane = (Plane) (simulation.lastHighlightedObject);
       PlaneInfo.setVisible(true);   
@@ -209,7 +212,7 @@
       CustomAirplaneInfoText.setVisible(false);   
     } 
    
-    
+    //show dock info
     if (simulation.lastHighlightedObject instanceof Dock) {
       Dock selectedDock = (Dock)(simulation.lastHighlightedObject);
       DockInfo.setVisible(true);
@@ -226,7 +229,7 @@
    
    
    
-   
+  //udates the position of the endpoints of taxiway and urnways if adjusted 
   void updatePosition() {
     if (designTabLabel.isVisible() && simulation.lastHighlightedObject != null) {
         ObjectClass selected = simulation.lastHighlightedObject;
@@ -246,23 +249,24 @@
 
 
   
+  //allows for objects to be placed
   void placeObject(float x, float y) {
     if (placingObject){
       if (selectedObject.equals("Runway")) {
         Runway userRunway = new Runway (x, y, 300, 0, "UserRunway " + IDCount);
-        userAirport.allRunways.add(userRunway);
+        userAirport.allRunways.add(userRunway); //adds it as a component of the airport
       }
     
       else if (selectedObject.equals("Taxiway")) {
        Taxiway userTaxiway = new Taxiway (x, y, 200, 0, "UserTaxiway" + IDCount);   
-       userAirport.allTaxiways.add(userTaxiway);
+       userAirport.allTaxiways.add(userTaxiway); //adds it as a component of the airport
        taxiwayCount += 1;
       }
     
       else if (selectedObject.equals("Dock")) {
          Dock userDock = new Dock (x, y, "UserDock" + dockCount);  
          //Objects.add(userDock);
-         userAirport.allDocks.add(userDock);
+         userAirport.allDocks.add(userDock); //adds it as a component of the airport
          dockCount += 1;
        }
 
@@ -275,7 +279,7 @@
  }
 
  
- 
+  //spawns planes at regular intervals of time
   void spawnPlanes() {
    if (!StartSimulation || userAirport.allDocks.size() == 0 || userAirport.allRunways.size() == 0)
      return;

@@ -81,9 +81,7 @@ public void economicsTabClicked(GButton source, GEvent event) { //_CODE_:economi
 
 public void placeObjects(GDropList source, GEvent event) { //_CODE_:placeObjectChooser:620167:
   selectedObject = placeObjectChooser.getSelectedText();
-  placingObject = true;
-  
-  println("selected  " + selectedObject);
+  placingObject = true;  
 } //_CODE_:placeObjectChooser:620167:
 
 public void interactiveTabClicked(GButton source, GEvent event) { //_CODE_:interactiveTab:778377:
@@ -95,10 +93,7 @@ public void changeRotation(GSlider source, GEvent event) { //_CODE_:rotationSlid
 } //_CODE_:rotationSlider:632705:
 
 public void changeInfluxPeople(GSlider source, GEvent event) { //_CODE_:influxPeopleSlider:373112:
-  totalPassengers = influxPeopleSlider.getValueI();
-  
-  println(influxPeopleSlider.getValueI());
-  
+  totalPassengers = influxPeopleSlider.getValueI();  
 } //_CODE_:influxPeopleSlider:373112:
 
 public void interactiveRotation_change(GSlider source, GEvent event) { //_CODE_:interactiveRotation:283034:
@@ -150,17 +145,14 @@ public void userAirportNamed(GTextField source, GEvent event) { //_CODE_:userAir
 } //_CODE_:userAirportName:483600:
 
 public void saveButtonClicked(GButton source, GEvent event) { //_CODE_:saveButton:751649:
-  println("saveLoadButton - GButton >> GEvent." + event + " @ " + millis());
   saveAirport(userAirport.name);
 } //_CODE_:saveButton:751649:
 
 public void demoButtonClicked(GButton source, GEvent event) { //_CODE_:demoButton:419619:
-  println("demoButton - GButton >> GEvent." + event + " @ " + millis());
   loadAirport("RegionalAirport");
 } //_CODE_:demoButton:419619:
 
 public void loadButtonClicked(GButton source, GEvent event) { //_CODE_:loadButton:343771:
-  println("loadButton - GButton >> GEvent." + event + " @ " + millis());
   loadAirport(userAirport.name);
 } //_CODE_:loadButton:343771:
 

@@ -1,7 +1,3 @@
-// drawn right side | points ->
-// BOILERPLATE CODE FOR JASON TO START WORKING WITH
-// PLANE WILL HAVE TO HAVE CONNECTIONS TO EITHER TAXIWAY, ATC, RUNWAY, ETC.
-// It should know its location, where to land and whatnot. worst case LERP the positions for now for landing?
 class Plane extends ObjectClass {
     float speed; // pixels per frame
     int passengersonBoard = 0;
@@ -42,9 +38,6 @@ class Plane extends ObjectClass {
         addPolygon(wingColor, -14, -3,  -20, -10,  -22, -10, -19, -3);  // left tail
         addPolygon(wingColor, -14,  3,  -20,  10,  -22,  10, -19,  3);  // right tail
 
-        // It is quite difficult to map out... :melt:
-        // Future idea maybe? change size of body/wings for variations of the plane? can create extended classes of planes maybe.
-
         // body
         ShapePart body = addPolygon(bodyColor,  20, 0,  14, -3,  -18, -3,  -20, 0,  -18, 3,  14, 3);
         body.outline(color(0), 2); // black outline, 2px thick
@@ -57,7 +50,7 @@ class Plane extends ObjectClass {
 
     // circle until the airport gives us a runway + dock
     if ("Holding".equals(status)) {
-        rotation += 0.08; // sum number for now; maybe in future release update it?
+        rotation += 0.08; // sum number for now
         Position.x += cos(rotation) * speed;
         Position.y += sin(rotation) * speed;
         if (frameCount % 60 == 0) // simulates ATC clearance and wait times..
@@ -172,14 +165,14 @@ class Plane extends ObjectClass {
 
     void followPath() {
       
-      if ("Departing".equals(status) && pathIndex >= path.size() - 3 && assignedRunway.occupiedBy != this) { // nullpointer exception here when loading. FREAK ME
+      if ("Departing".equals(status) && pathIndex >= path.size() - 3 && assignedRunway.occupiedBy != this) { 
         if (userAirport.isTaken(assignedRunway.occupiedBy, this))
           return;
         assignedRunway.occupiedBy = this;
       }
 
       PVector p = path.get(pathIndex);
-      float stepSpeed = (pathIndex == 0) ? speed : speed * 0.5; // plane should go taxispeeds
+      float stepSpeed = (pathIndex == 0) ? speed : speed * 0.5; // plane should go speed
       if (dist(Position.x, Position.y, p.x, p.y) > stepSpeed) {
         PVector dir = PVector.sub(p, Position);
         dir.setMag(stepSpeed);
@@ -191,7 +184,7 @@ class Plane extends ObjectClass {
       Position.set(p.x, p.y);
       pathIndex++;
 
-      if ("Landing".equals(status) && pathIndex == 2) { // left ruinway
+      if ("Landing".equals(status) && pathIndex == 2) { // left the runway
         assignedRunway.occupiedBy = null;
         status = "Taxiing";
       }
@@ -219,7 +212,7 @@ class Plane extends ObjectClass {
       passengersonBoard = int(targetPassengers * boardProgress);
 
       if (boardProgress >= 1) {
-        ArrayList<PVector> reversed = new ArrayList<PVector>(); // reverse order since thats the way we laeve
+        ArrayList<PVector> reversed = new ArrayList<PVector>(); // reverse order since thats the way we leave
         for (int i = path.size() - 1; i >= 0; i--)
             reversed.add(path.get(i));
         path = reversed;
@@ -232,8 +225,8 @@ class Plane extends ObjectClass {
 
     void enterRunway (Runway r){
       this.status = "Departing";
-      target = r.startPoint; //r.getAbsolutePosition(0, r.runwayLength / 2);
-      End = r.endPoint;
+      target = r.startPoint;        //start of runway
+      End = r.endPoint;             //end of runway
     }
     
     
@@ -256,8 +249,9 @@ class Plane extends ObjectClass {
       End = null; //so that the airplane continues to taxiways and runways
     }
     
+    //ALL THE STUFF TO DO WITH SAVING AND LOADING objects
+    //stores all parameters
     JSONObject toJSON() {
-        // HOLY CRAP THIS TOOK FOREVER TO FIGURE OUT BUGS IN :SOB:
         JSONObject j = super.toJSON();
         j.setFloat("speed", speed);
         j.setInt("passengers", passengersonBoard);
@@ -294,7 +288,6 @@ class Plane extends ObjectClass {
             }
             j.setJSONArray("path", pts);
         }
-        //j.setInt("targetID", target == null ? -1 : target.ID); // if we used runway as a reference so when we move planes adjust?
         return j;
     }
 

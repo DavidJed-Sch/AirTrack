@@ -6,7 +6,7 @@ void mousePressed() {
     
     trackedObjects = simulation.findObjectsInPoint(setPosX, setPosY);
 
-    if (trackedObjects != null && !trackedObjects.isEmpty()) {
+    if (trackedObjects != null && !trackedObjects.isEmpty()) {                  
       simulation.selectObject(trackedObjects.get(trackedObjects.size() - 1));
       simulation.lastHighlightedObject.debug();
       objectInteract();

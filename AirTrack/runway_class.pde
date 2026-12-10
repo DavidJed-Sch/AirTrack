@@ -60,6 +60,8 @@ class Runway extends ObjectClass {
     }
   }
   
+  //FOR LOADING AND SAVING RUNWAYS
+  //stores the fields and parameters
   JSONObject toJSON() {
     JSONObject j = super.toJSON();
     j.setFloat("runwayWidth", runwayWidth);

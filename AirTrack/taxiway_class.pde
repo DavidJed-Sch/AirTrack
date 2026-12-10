@@ -60,6 +60,7 @@ class Taxiway extends ObjectClass {
     return j;
   }
 
+  //FOR SAVING AND LOADING
   void applyState(JSONObject j) { // update the variables that are randomly initialized
     super.applyState(j);
     //passengersonBoard = j.getInt("passengers");
