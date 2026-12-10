@@ -170,7 +170,7 @@ class Plane extends ObjectClass {
 
     void followPath() {
       
-      if ("Departing".equals(status) && pathIndex >= path.size() - 3 && assignedRunway.occupiedBy != this) {
+      if ("Departing".equals(status) && pathIndex >= path.size() - 3 && assignedRunway.occupiedBy != this) { // nullpointer exception here when loading. FREAK ME
         if (userAirport.isTaken(assignedRunway.occupiedBy, this))
           return;
         assignedRunway.occupiedBy = this;
